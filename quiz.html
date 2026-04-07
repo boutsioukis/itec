@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ITEC-2026 Exam Prep</title>
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background: var(--bg-primary); color: var(--text-primary); min-height: 100vh; display: flex; flex-direction: column; transition: background 0.3s, color 0.3s; }
+
+/* ===== CSS VARIABLES ===== */
+:root {
+  --bg-primary: #f5f6fa;
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  --text-primary: #1a1a2e;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+  --border: #e2e8f0;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --correct: #16a34a;
+  --correct-bg: #dcfce7;
+  --wrong: #dc2626;
+  --wrong-bg: #fee2e2;
+  --warning: #f59e0b;
+  --warning-bg: #fef3c7;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+}
+[data-theme="dark"] {
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-card: #1e293b;
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --border: #334155;
+  --accent: #3b82f6;
+  --accent-hover: #60a5fa;
+  --correct-bg: #052e16;
+  --wrong-bg: #450a0a;
+  --warning-bg: #451a03;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.5);
+}
+
+/* ===== FOCUS STYLES ===== */
+*:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ===== TYPOGRAPHY ===== */
+h1 { font-size: 1.5rem; font-weight: 700; }
+h2 { font-size: 1.35rem; font-weight: 700; margin-bottom: 0.75rem; }
+h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; }
+p { line-height: 1.6; }
+
+/* ===== LAYOUT ===== */
+.screen { display: none; width: 100%; max-width: 860px; margin: 0 auto; padding: 1.25rem; animation: fadeIn 0.25s ease; }
+.screen.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes growIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+main { flex: 1; }
+
+/* ===== HEADER ===== */
+header { background: var(--bg-secondary); border-bottom: 1px solid var(--border); padding: 0.75rem 1.25rem; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; box-shadow: var(--shadow-sm); }
+header h1 { font-size: 1.15rem; color: var(--accent); }
+header h1 span { color: var(--text-muted); font-weight: 400; font-size: 0.85rem; margin-left: 0.4rem; }
+.header-right { display: flex; align-items: center; gap: 0.5rem; }
+#theme-toggle { background: var(--bg-primary); border: 1px solid var(--border); color: var(--text-secondary); padding: 0.4rem 0.75rem; border-radius: var(--radius-sm); cursor: pointer; font-size: 0.85rem; transition: all 0.2s; }
+#theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ===== BUTTONS ===== */
+.btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.65rem 1.5rem; border-radius: var(--radius-sm); font-size: 0.95rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.2s; }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn-secondary { background: var(--bg-primary); color: var(--text-primary); border: 1px solid var(--border); }
+.btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+.btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-small { padding: 0.4rem 0.9rem; font-size: 0.85rem; }
+.btn-icon { background: var(--bg-primary); border: 1px solid var(--border); color: var(--text-secondary); padding: 0.35rem 0.65rem; border-radius: var(--radius-sm); cursor: pointer; font-size: 0.85rem; transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.3rem; }
+.btn-icon:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ===== LANDING SCREEN ===== */
+.landing-intro { text-align: center; margin-bottom: 1.5rem; }
+.landing-intro h2 { font-size: 1.5rem; margin-bottom: 0.35rem; }
+.landing-intro p { color: var(--text-secondary); font-size: 0.95rem; }
+
+.select-all-row { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+.select-all-btn { background: var(--accent); color: #fff; border: none; padding: 0.5rem 1.2rem; border-radius: var(--radius-sm); cursor: pointer; font-size: 0.9rem; font-weight: 600; transition: all 0.2s; }
+.select-all-btn:hover { background: var(--accent-hover); }
+.select-all-btn.deselect { background: var(--bg-primary); color: var(--text-primary); border: 1px solid var(--border); }
+.select-all-btn.deselect:hover { border-color: var(--accent); color: var(--accent); }
+
+.module-grid { display: grid; grid-template-columns: 1fr; gap: 0.75rem; margin-bottom: 1.5rem; }
+@media (min-width: 540px) { .module-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 800px) { .module-grid { grid-template-columns: 1fr 1fr 1fr; } }
+
+.module-card { background: var(--bg-card); border: 2px solid var(--border); border-radius: var(--radius); padding: 1rem 1rem 1rem 1.25rem; cursor: pointer; transition: all 0.2s; position: relative; user-select: none; display: flex; align-items: flex-start; gap: 0.75rem; }
+.module-card:hover { border-color: var(--accent); box-shadow: var(--shadow-md); }
+.module-card.selected { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, var(--bg-card)); }
+.mod-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; margin-top: 3px; }
+.mod-info { flex: 1; min-width: 0; }
+.module-card .mod-name { font-weight: 600; font-size: 0.95rem; }
+.module-card .mod-count { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem; }
+.module-card .mod-best { font-size: 0.75rem; color: var(--correct); margin-top: 0.2rem; }
+.module-card .mod-check { position: absolute; right: 0.75rem; top: 50%; transform: translateY(-50%); width: 22px; height: 22px; border: 2px solid var(--border); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; color: #fff; transition: all 0.2s; }
+.module-card.selected .mod-check { background: var(--accent); border-color: var(--accent); }
+
+/* Settings Section */
+.settings-section { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.25rem; margin-bottom: 1.5rem; }
+.settings-section h3 { font-size: 0.95rem; margin-bottom: 0.6rem; color: var(--text-secondary); }
+.settings-row { display: flex; align-items: center; gap: 0.5rem; }
+.settings-row label { font-size: 0.9rem; color: var(--text-primary); cursor: pointer; display: flex; align-items: center; gap: 0.5rem; }
+.settings-row input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px; cursor: pointer; }
+
+.mode-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.mode-buttons .btn-full-row { grid-column: 1 / -1; }
+.mode-buttons .btn { padding: 0.85rem 1.25rem; text-align: center; flex-direction: column; }
+.mode-buttons .btn .btn-sub { display: block; font-size: 0.78rem; font-weight: 400; opacity: 0.8; margin-top: 0.2rem; line-height: 1.3; }
+@media (max-width: 480px) { .mode-buttons { grid-template-columns: 1fr; } .mode-buttons .btn-full-row { grid-column: 1; } }
+
+/* ===== QUIZ SCREEN ===== */
+.quiz-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem; }
+.quiz-header-left { display: flex; align-items: center; gap: 0.5rem; }
+.quiz-progress { font-size: 0.85rem; color: var(--text-secondary); font-weight: 500; }
+.quiz-module-badge { font-size: 0.75rem; font-weight: 600; padding: 0.25rem 0.65rem; border-radius: 20px; color: #fff; }
+.quiz-score { font-size: 0.85rem; color: var(--text-secondary); }
+
+.progress-bar-container { width: 100%; height: 6px; background: var(--border); border-radius: 3px; margin-bottom: 1.25rem; overflow: hidden; }
+.progress-bar-fill { height: 100%; background: var(--accent); border-radius: 3px; transition: width 0.3s ease; }
+
+.question-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow-sm); }
+.question-text { font-size: 1.05rem; font-weight: 500; line-height: 1.65; margin-bottom: 0.75rem; }
+.question-separator { height: 1px; background: var(--border); margin-bottom: 1rem; }
+
+.tip-toggle-btn { background: none; border: 1px solid var(--border); color: var(--text-muted); padding: 0.2rem 0.6rem; border-radius: var(--radius-sm); cursor: pointer; font-size: 0.75rem; margin-bottom: 0.5rem; transition: all 0.2s; }
+.tip-toggle-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+.tip-box { background: var(--warning-bg); border-left: 3px solid var(--warning); padding: 0.6rem 0.85rem; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin-bottom: 1.25rem; font-size: 0.88rem; color: var(--text-primary); line-height: 1.5; }
+.tip-box.hidden { display: none; }
+.tip-box strong { font-weight: 600; }
+
+.options-container { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1rem; }
+.option-btn { display: flex; align-items: flex-start; gap: 0.75rem; width: 100%; text-align: left; padding: 0.95rem 1.1rem; border: 2px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-secondary); cursor: pointer; font-size: 0.95rem; line-height: 1.5; transition: all 0.15s; color: var(--text-primary); }
+.option-btn:hover:not(.disabled) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 5%, var(--bg-secondary)); }
+.option-btn .option-letter { display: flex; align-items: center; justify-content: center; min-width: 28px; height: 28px; border-radius: 50%; background: var(--bg-primary); border: 1px solid var(--border); font-weight: 700; font-size: 0.85rem; flex-shrink: 0; margin-top: 1px; }
+.option-btn .option-text { flex: 1; }
+.option-btn.selected { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--bg-secondary)); }
+.option-btn.selected .option-letter { background: var(--accent); color: #fff; border-color: var(--accent); }
+.option-btn.correct { border-color: var(--correct); background: var(--correct-bg); }
+.option-btn.correct .option-letter { background: var(--correct); color: #fff; border-color: var(--correct); }
+.option-btn.wrong { border-color: var(--wrong); background: var(--wrong-bg); }
+.option-btn.wrong .option-letter { background: var(--wrong); color: #fff; border-color: var(--wrong); }
+.option-btn.disabled { cursor: default; opacity: 0.85; }
+
+.feedback-box { margin-top: 1rem; padding: 1rem; border-radius: var(--radius-sm); font-size: 0.9rem; line-height: 1.6; display: none; }
+.feedback-box.show { display: block; animation: fadeIn 0.25s ease; }
+.feedback-box.correct-feedback { background: var(--correct-bg); border-left: 3px solid var(--correct); }
+.feedback-box.wrong-feedback { background: var(--wrong-bg); border-left: 3px solid var(--wrong); }
+.feedback-box .fb-title { font-weight: 700; margin-bottom: 0.4rem; }
+.feedback-box .fb-explanation { margin-bottom: 0.5rem; }
+
+.quiz-nav { display: flex; justify-content: flex-end; margin-top: 1.25rem; }
+
+/* ===== EXAM SCREEN ===== */
+.exam-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+.exam-header-left { display: flex; align-items: center; gap: 0.5rem; }
+.exam-timer { font-size: 1.1rem; font-weight: 700; font-variant-numeric: tabular-nums; padding: 0.3rem 0.75rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.exam-timer.warning { color: var(--wrong); border-color: var(--wrong); }
+
+.exam-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 1.25rem; gap: 0.75rem; flex-wrap: wrap; }
+.exam-nav-arrows { display: flex; gap: 0.5rem; }
+
+.question-navigator { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin-top: 1rem; padding: 1rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+@media (max-width: 540px) { .question-navigator { grid-template-columns: repeat(6, 1fr); } }
+.nav-dot { width: 100%; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 600; border-radius: 4px; border: 1px solid var(--border); background: var(--bg-secondary); cursor: pointer; transition: all 0.15s; color: var(--text-secondary); }
+.nav-dot:hover { border-color: var(--accent); }
+.nav-dot.answered { background: var(--accent); color: #fff; border-color: var(--accent); }
+.nav-dot.current { border-color: var(--warning); box-shadow: 0 0 0 2px var(--warning); }
+.nav-dot.flagged { background: var(--warning); color: #000; border-color: var(--warning); }
+
+/* ===== MODAL ===== */
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 200; align-items: center; justify-content: center; animation: fadeIn 0.15s ease; }
+.modal-overlay.active { display: flex; }
+.modal-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; max-width: 420px; width: 90%; box-shadow: var(--shadow-lg); text-align: center; animation: growIn 0.2s ease; }
+.modal-box h3 { font-size: 1.15rem; margin-bottom: 0.75rem; }
+.modal-box p { color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.95rem; line-height: 1.5; }
+.modal-actions { display: flex; gap: 0.75rem; justify-content: center; }
+.modal-actions .btn { min-width: 100px; }
+
+/* ===== RESULTS SCREEN ===== */
+.results-header { text-align: center; margin-bottom: 2rem; }
+.score-circle { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; width: 150px; height: 150px; border-radius: 50%; border: 6px solid var(--accent); margin: 1rem auto; animation: growIn 0.5s ease; }
+.score-big { font-size: 2.5rem; font-weight: 800; line-height: 1; }
+.score-detail { font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.25rem; }
+.grade-display { font-size: 1.3rem; font-weight: 700; margin-top: 0.75rem; padding: 0.4rem 1.2rem; border-radius: var(--radius-sm); display: inline-block; }
+.grade-pass { background: var(--correct-bg); color: var(--correct); }
+.grade-fail { background: var(--wrong-bg); color: var(--wrong); }
+
+.module-breakdown { margin-bottom: 2rem; }
+.module-bar-row { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.6rem; font-size: 0.88rem; }
+.module-bar-label { min-width: 140px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.module-bar-track { flex: 1; height: 22px; background: var(--bg-primary); border-radius: 11px; overflow: hidden; border: 1px solid var(--border); }
+.module-bar-fill { height: 100%; border-radius: 11px; transition: width 0.5s ease; display: flex; align-items: center; justify-content: flex-end; padding-right: 0.5rem; font-size: 0.75rem; font-weight: 700; color: #fff; min-width: 32px; }
+.module-bar-score { min-width: 50px; text-align: right; font-weight: 600; font-size: 0.85rem; }
+
+.results-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; }
+
+/* ===== REVIEW SCREEN ===== */
+.review-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.5rem; }
+.review-header-left { display: flex; align-items: center; gap: 0.5rem; }
+.review-filters { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+.review-filters .btn { padding: 0.35rem 0.75rem; font-size: 0.8rem; }
+.review-filters .btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.review-filter-module { display: inline-flex; align-items: center; gap: 0.3rem; }
+.review-filter-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.review-count { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.75rem; }
+
+.review-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow-sm); margin-bottom: 1rem; }
+.review-option { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.75rem 0.85rem; border-radius: var(--radius-sm); margin-bottom: 0.5rem; border: 1px solid var(--border); font-size: 0.92rem; line-height: 1.55; }
+.review-option.is-correct { background: var(--correct-bg); border-color: var(--correct); }
+.review-option.is-wrong-selected { background: var(--wrong-bg); border-color: var(--wrong); }
+.review-option .ro-letter { display: flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; border-radius: 50%; font-weight: 700; font-size: 0.8rem; flex-shrink: 0; }
+.review-option.is-correct .ro-letter { background: var(--correct); color: #fff; }
+.review-option.is-wrong-selected .ro-letter { background: var(--wrong); color: #fff; }
+.review-option:not(.is-correct):not(.is-wrong-selected) .ro-letter { background: var(--bg-primary); border: 1px solid var(--border); }
+.review-option .ro-body { flex: 1; }
+.review-option .ro-text { font-weight: 500; margin-bottom: 0.25rem; }
+.review-option .ro-explanation { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; }
+
+.your-answer-tag { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; padding: 0.15rem 0.45rem; border-radius: 3px; margin-left: 0.5rem; vertical-align: middle; }
+.your-answer-tag.tag-correct { background: var(--correct); color: #fff; }
+.your-answer-tag.tag-wrong { background: var(--wrong); color: #fff; }
+
+.review-nav { display: flex; align-items: center; justify-content: space-between; }
+
+/* ===== FOOTER ===== */
+footer { text-align: center; padding: 1rem; font-size: 0.8rem; color: var(--text-muted); border-top: 1px solid var(--border); margin-top: 2rem; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 480px) {
+  .quiz-header, .exam-header { font-size: 0.8rem; }
+  .question-text { font-size: 0.98rem; }
+  .option-btn { padding: 0.95rem 1rem; font-size: 0.9rem; min-height: 52px; }
+  .module-bar-label { min-width: 100px; font-size: 0.8rem; }
+  h2 { font-size: 1.2rem; }
+  .review-filters { gap: 0.3rem; }
+  .review-filters .btn { padding: 0.3rem 0.55rem; font-size: 0.75rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>ITEC-2026<span>Exam Prep</span></h1>
+  <div class="header-right">
+    <button id="theme-toggle" onclick="toggleTheme()">Dark Mode</button>
+  </div>
+</header>
+
+<main>
+  <!-- SCREEN 1: LANDING -->
+  <div id="screen-landing" class="screen active">
+    <div class="landing-intro">
+      <h2>Exam Practice</h2>
+      <p>Select modules to practice, or start a full exam simulation.</p>
+    </div>
+    <div class="select-all-row">
+      <button class="select-all-btn" id="select-all-btn" onclick="toggleSelectAll()">Select All</button>
+    </div>
+    <div class="module-grid" id="module-grid"></div>
+    <div class="settings-section">
+      <h3>Settings</h3>
+      <div class="settings-row">
+        <label><input type="checkbox" id="show-tips-toggle" onchange="toggleShowTips(this.checked)" checked> Show tips during practice</label>
+      </div>
+    </div>
+    <div class="mode-buttons">
+      <button class="btn btn-primary" id="btn-practice" onclick="startQuiz('practice')" disabled>
+        Practice Mode<span class="btn-sub" id="practice-sub"></span>
+      </button>
+      <button class="btn btn-secondary" id="btn-exam" onclick="startQuiz('exam')" disabled>
+        Exam Simulation<span class="btn-sub" id="exam-sub"></span>
+      </button>
+      <button class="btn btn-secondary btn-full-row" id="btn-full-exam" onclick="startFullExam()">
+        Full Exam (All 6 Modules)<span class="btn-sub">48 questions &middot; 90 minutes</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: QUIZ (Practice Mode) -->
+  <div id="screen-quiz" class="screen">
+    <div class="quiz-header">
+      <div class="quiz-header-left">
+        <button class="btn-icon" onclick="confirmExit('quiz')" title="Exit to Home">Exit</button>
+        <span class="quiz-progress" id="quiz-progress"></span>
+      </div>
+      <span class="quiz-module-badge" id="quiz-module-badge"></span>
+      <span class="quiz-score" id="quiz-score"></span>
+    </div>
+    <div class="progress-bar-container"><div class="progress-bar-fill" id="quiz-progress-bar"></div></div>
+    <div class="question-card">
+      <p class="question-text" id="quiz-question"></p>
+      <div class="question-separator"></div>
+      <button class="tip-toggle-btn" id="quiz-tip-toggle" onclick="toggleQuestionTip('quiz')">Hide tip</button>
+      <div class="tip-box" id="quiz-tip"></div>
+      <div class="options-container" id="quiz-options"></div>
+      <div class="feedback-box" id="quiz-feedback"></div>
+    </div>
+    <div class="quiz-nav">
+      <button class="btn btn-primary" id="btn-next" onclick="nextQuestion()" style="display:none;">Next Question</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: EXAM (Simulation Mode) -->
+  <div id="screen-exam" class="screen">
+    <div class="exam-header">
+      <div class="exam-header-left">
+        <button class="btn-icon" onclick="confirmExit('exam')" title="Exit to Home">Exit</button>
+        <span class="quiz-progress" id="exam-progress"></span>
+      </div>
+      <span class="exam-timer" id="exam-timer">90:00</span>
+      <span class="quiz-module-badge" id="exam-module-badge"></span>
+    </div>
+    <div class="progress-bar-container"><div class="progress-bar-fill" id="exam-progress-bar"></div></div>
+    <div class="question-card">
+      <p class="question-text" id="exam-question"></p>
+      <div class="options-container" id="exam-options"></div>
+    </div>
+    <div class="exam-nav">
+      <div class="exam-nav-arrows">
+        <button class="btn btn-secondary btn-small" onclick="examPrev()">Previous</button>
+        <button class="btn btn-secondary btn-small" onclick="examNext()">Next</button>
+      </div>
+      <button class="btn btn-primary btn-small" id="btn-submit-exam" onclick="confirmSubmitExam()">Submit Exam</button>
+    </div>
+    <div class="question-navigator" id="exam-navigator"></div>
+  </div>
+
+  <!-- SCREEN 4: RESULTS -->
+  <div id="screen-results" class="screen">
+    <div class="results-header">
+      <button class="btn-icon" onclick="goHome()" title="Back to Home" style="margin-bottom:1rem;">Exit</button>
+      <h2>Results</h2>
+      <div class="score-circle" id="score-circle">
+        <span class="score-big" id="score-big"></span>
+        <span class="score-detail" id="score-detail"></span>
+      </div>
+      <div class="grade-display" id="grade-display" style="display:none;"></div>
+    </div>
+    <div class="module-breakdown" id="module-breakdown"></div>
+    <div class="results-actions">
+      <button class="btn btn-primary" onclick="startReview('all')">Review All</button>
+      <button class="btn btn-secondary" onclick="startReview('wrong')">Review Wrong Only</button>
+      <button class="btn btn-secondary" onclick="goHome()">Back to Home</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 5: REVIEW -->
+  <div id="screen-review" class="screen">
+    <div class="review-header">
+      <div class="review-header-left">
+        <button class="btn-icon" onclick="goResults()" title="Back to Results">Exit</button>
+        <span class="quiz-progress" id="review-progress"></span>
+      </div>
+    </div>
+    <div class="review-filters" id="review-filters"></div>
+    <div class="review-count" id="review-count"></div>
+    <div id="review-content"></div>
+    <div class="review-nav">
+      <button class="btn btn-secondary btn-small" onclick="reviewPrev()">Previous</button>
+      <button class="btn btn-secondary btn-small" onclick="goResults()">Back to Results</button>
+      <button class="btn btn-secondary btn-small" onclick="reviewNext()">Next</button>
+    </div>
+  </div>
+</main>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="modal-exit">
+  <div class="modal-box">
+    <h3>Leave Quiz?</h3>
+    <p>Are you sure? Your progress will be lost.</p>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeModal('modal-exit')">Cancel</button>
+      <button class="btn btn-primary" onclick="forceExit()">Leave</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-submit-exam">
+  <div class="modal-box">
+    <h3>Submit Exam?</h3>
+    <p id="modal-submit-text">You have answered 0/0 questions. Submit?</p>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeModal('modal-submit-exam')">Cancel</button>
+      <button class="btn btn-primary" onclick="doSubmitExam()">Submit</button>
+    </div>
+  </div>
+</div>
+
+<footer>ITEC - Engineering for Society | TU Eindhoven Exam Prep Tool</footer>
+
+<script>
+/* ==========================================
+   QUESTION DATA
+   ========================================== */
+const QUESTIONS = {
+  "risk-analysis": {
+    id: "risk-analysis", name: "Risk Analysis", shortName: "RA", color: "#e74c3c",
+    questions: [
+      { id:"ra-01", question:"Consider a fault tree where the top event connects via an OR gate to: (1) an AND gate with inputs A and B, (2) basic event F, and (3) an AND gate with inputs G and a sub-AND gate of H and I. Which of the following is NOT a minimal cut set?",
+        options:{a:"{A, B}",b:"{G, H, I}",c:"{H, I}",d:"{F}"},correct:"c",
+        tip:"A minimal cut set must be sufficient on its own to cause the top event. Check if removing any element still causes it.",
+        explanations:{a:"WRONG. {A,B} IS a minimal cut set. A and B feed into an AND gate whose output goes through the OR gate to the top event. Both occurring together is sufficient.",b:"WRONG. {G,H,I} IS a minimal cut set. G and the AND of H,I both feed into an AND gate. All three are needed, and together they cause the top event.",c:"CORRECT. {H,I} alone is NOT a minimal cut set. H and I feed into a sub-AND gate, but that output still needs G through another AND gate. Without G, H and I alone cannot cause the top event. The actual MCS is {G,H,I}.",d:"WRONG. {F} IS a minimal cut set. F connects directly through the OR gate to the top event, so F alone causes system failure."}},
+      { id:"ra-02", question:"A rare disease emerges that has never been seen before and spreads unpredictably. Scientists have no data on its infection rate. What is this an example of?",
+        options:{a:"A hazard",b:"A risk",c:"A risk type",d:"An uncertainty"},correct:"d",
+        tip:"The key distinction is whether probability and magnitude can be quantified.",
+        explanations:{a:"WRONG. A hazard is a source of potential harm (e.g., a chemical, a machine). The disease itself could be a hazard, but the question asks about the situation of having no data on its behavior.",b:"WRONG. Risk requires that both probability and severity can be quantified. Here, scientists have no data at all, so it cannot be quantified as a risk.",c:"WRONG. A risk type refers to the form of harm (health, financial, environmental). This is not asking about the type of harm.",d:"CORRECT. Uncertainty means the probability and/or magnitude of harm cannot be quantified. Since this disease has never been seen and scientists have no data on infection rate, it is an uncertainty, not a quantifiable risk."}},
+      { id:"ra-03", question:"In a risk matrix, what two axes are typically used?",
+        options:{a:"Frequency and likelihood",b:"Location and probability",c:"Probability and severity",d:"Risk and time"},correct:"c",
+        tip:"Think about the two components of the risk definition: Risk = Probability x Severity.",
+        explanations:{a:"WRONG. Frequency and likelihood are essentially the same concept (both relate to probability). A risk matrix needs two different dimensions.",b:"WRONG. Location is not a standard axis. Individual risk contours use location, but a risk matrix does not.",c:"CORRECT. A risk matrix has Probability (likelihood/occurrence) on one axis and Severity (consequence/harm) on the other. These correspond to the two components of the risk definition.",d:"WRONG. Time is not a standard axis of a risk matrix. Risk matrices show probability vs. severity, not temporal dimensions."}},
+      { id:"ra-04", question:"Who are risk beneficiaries according to the course?",
+        options:{a:"People responsible for managing the risk",b:"People who analyze risks",c:"People who are harmed by the risk",d:"People who profit from the risk being taken"},correct:"d",
+        tip:"Think about the different roles: bearers are exposed, owners manage, analysts study, beneficiaries...",
+        explanations:{a:"WRONG. People responsible for managing risk are risk owners/decision-makers, not beneficiaries.",b:"WRONG. People who analyze risks are risk analysts. They identify, calculate, and assess risks.",c:"WRONG. People who are harmed are risk bearers (risk-exposed). They run the risk.",d:"CORRECT. Risk beneficiaries are those who profit from the risk being taken. For example, a company building a chemical plant benefits financially, while nearby residents bear the risk."}},
+      { id:"ra-05", question:"Which method is typically used to identify failure modes in components?",
+        options:{a:"HAZOP",b:"Fault-tree analysis",c:"FMEA",d:"FN curve plotting"},correct:"c",
+        tip:"FMEA reviews individual components; HAZOP reviews process nodes; FTA quantifies top-event probability.",
+        explanations:{a:"WRONG. HAZOP (Hazard and Operability Analysis) reviews nodes (process steps), not individual components. It uses guidewords combined with parameters.",b:"WRONG. Fault-tree analysis (FTA) is used for quantitative risk analysis of a top-level event. It doesn't identify failure modes -- it models how known failures combine to cause a top event.",c:"CORRECT. FMEA (Failure Mode and Effects Analysis) systematically reviews every component to identify its potential failure modes, causes, effects, and controls.",d:"WRONG. FN curve plotting is used to display and assess group/societal risk (cumulative frequency vs. number of casualties). It does not identify failure modes."}},
+      { id:"ra-06", question:"In risk analysis, harm is understood as:",
+        options:{a:"Injuries or damages directly related to personal safety incidents",b:"Negative outcomes valued by stakeholders",c:"Financial losses such as reduced revenue or increased operational costs",d:"Health-related consequences like illness, impairment, or death"},correct:"b",
+        tip:"The course uses a broad definition of harm that encompasses all types of negative outcomes.",
+        explanations:{a:"WRONG. This is too narrow. Harm includes more than just personal safety incidents -- it also includes environmental, financial, and other negative outcomes.",b:"CORRECT. Harm in risk analysis is broadly defined as negative outcomes valued by stakeholders. This encompasses health/safety, financial, environmental, and any other form of negative consequence.",c:"WRONG. Financial losses are one type of harm, but the definition is broader than just financial impacts.",d:"WRONG. Health consequences are one type of harm, but the definition encompasses all negative outcomes, not just health-related ones."}},
+      { id:"ra-07", question:"In an FMEA, 'Occurrence' typically refers to:",
+        options:{a:"The harm severity",b:"The probability of a failure mode",c:"The chance of detection",d:"The success of a safety system"},correct:"b",
+        tip:"FMEA has three ratings: Severity (SEV), Occurrence (OCC), and Detection (DET). Each measures something different.",
+        explanations:{a:"WRONG. Harm severity is measured by the Severity (SEV) rating, not Occurrence.",b:"CORRECT. Occurrence (OCC) rates the probability/frequency of a failure mode occurring. It is one of three ordinal ratings in FMEA.",c:"WRONG. The chance of detection is measured by the Detection (DET) rating, which assesses how likely existing controls will detect the failure.",d:"WRONG. The success of a safety system is not directly one of the three FMEA ratings. Detection (DET) is closest but measures detectability, not safety system success overall."}},
+      { id:"ra-08", question:"In an FN curve, the plotted frequency F is:",
+        options:{a:"The annual frequency of exactly N casualties",b:"The cumulative frequency of events with at least N casualties",c:"The conditional frequency given that an accident already occurred",d:"The reciprocal of expected casualties per year"},correct:"b",
+        tip:"FN curves use cumulative frequency -- each point includes all events with N or more casualties.",
+        explanations:{a:"WRONG. F is not the frequency of exactly N casualties. It is cumulative, meaning it includes all events with N or more casualties.",b:"CORRECT. F is the cumulative frequency of events with at least N casualties. This is why the FN curve is monotonically decreasing -- as N increases, fewer events qualify.",c:"WRONG. F is not a conditional frequency. It is an absolute cumulative frequency of events above a casualty threshold.",d:"WRONG. F is not the reciprocal of expected casualties. It is the cumulative frequency (probability per year) of events with at least N casualties."}},
+      { id:"ra-09", question:"Why are scales in a risk matrix described as 'ordinal'?",
+        options:{a:"Because the intervals between ranks are equal and measurable",b:"Because only the order of the ranks has meaning, not the distances between them",c:"Because they can be multiplied to calculate a risk priority number",d:"Because they represent exact probabilities and severities"},correct:"b",
+        tip:"Ordinal means ranked order only. Interval means equal spacing. Ratio means meaningful zero point.",
+        explanations:{a:"WRONG. If intervals were equal, it would be an interval scale (like Celsius). Ordinal scales only have meaningful order.",b:"CORRECT. Ordinal scales mean only the ranking order matters. 'High' is worse than 'Medium,' but the gap between them is not necessarily the same as between 'Medium' and 'Low.' This is why multiplying ranks is meaningless.",c:"WRONG. Multiplying ordinal ranks to get RPN is common practice but technically meaningless -- the result depends on arbitrary number assignments. This is a well-known limitation.",d:"WRONG. Ordinal scales do not represent exact values. They are qualitative labels (e.g., Low/Medium/High), not precise measurements."}},
+      { id:"ra-10", question:"A chemical plant analysis shows Individual Risk (IR) = 5 x 10^(-5) per year at a nearby residential area. How should this be classified?",
+        options:{a:"Broadly acceptable for involuntary civilian exposure",b:"Tolerable under ALARP, but further reduction should be considered",c:"Intolerable -- exceeds the involuntary exposure standard",d:"Cannot be determined without knowing the number of exposed people"},correct:"c",
+        tip:"The involuntary exposure standard is IR <= 10^(-6) per year. Compare 5 x 10^(-5) to this threshold.",
+        explanations:{a:"WRONG. The broadly acceptable threshold for involuntary exposure is IR <= 10^(-6). This value is 50 times higher than that threshold.",b:"WRONG. While the ALARP zone exists between acceptable and intolerable, IR = 5 x 10^(-5) significantly exceeds even the tolerable range for involuntary civilian exposure.",c:"CORRECT. IR = 5 x 10^(-5) per year greatly exceeds the standard of 10^(-6) per year for involuntary civilian exposure. This is intolerable and requires immediate risk reduction.",d:"WRONG. Individual risk is assessed per location, not per number of people. IR_x is the probability of death at location x regardless of how many people are there."}},
+      { id:"ra-11", question:"When using Boolean algebra to find minimal cut sets, which law allows you to simplify A + A*B into A?",
+        options:{a:"Commutation",b:"Distribution",c:"Idempotence",d:"Absorption"},correct:"d",
+        tip:"Think about what each law does: commutation swaps order, distribution expands, idempotence removes duplicates, absorption removes redundancies.",
+        explanations:{a:"WRONG. Commutation says A+B = B+A or A*B = B*A. It changes order, not complexity.",b:"WRONG. Distribution says A*(B+C) = A*B + A*C. It expands expressions, the opposite of simplifying A + A*B.",c:"WRONG. Idempotence says A+A = A or A*A = A. It removes exact duplicates, but A + A*B involves different terms.",d:"CORRECT. Absorption says A + A*B = A. The logic: if A alone causes the top event, then A*B (A and B together) is redundant -- A already covers it. This is key for reducing cut sets to minimal cut sets."}},
+      { id:"ra-12", question:"If all basic event probabilities in a fault tree are approximately p = 10^(-4), and the minimal cut sets are {A}, {B,C}, and {D,E,F}, what is the approximate probability of the top event?",
+        options:{a:"3 x 10^(-4)",b:"10^(-4)",c:"10^(-8)",d:"10^(-12)"},correct:"b",
+        tip:"When p << 1, singleton MCS dominate. Calculate P for each MCS and compare magnitudes.",
+        explanations:{a:"WRONG. This would be 3p, but the three MCS contribute p + p^2 + p^3. Since p^2 and p^3 are negligible compared to p, the sum is approximately p, not 3p.",b:"CORRECT. P(top) ~ P({A}) + P({B,C}) + P({D,E,F}) = p + p^2 + p^3 = 10^(-4) + 10^(-8) + 10^(-12) ~ 10^(-4). The singleton {A} completely dominates because p >> p^2 >> p^3.",c:"WRONG. 10^(-8) = p^2 is the contribution of {B,C} alone. But the singleton {A} contributes p = 10^(-4), which is 10,000 times larger.",d:"WRONG. 10^(-12) = p^3 is the contribution of {D,E,F} alone. The singleton {A} dominates at 10^(-4)."}},
+      { id:"ra-13", question:"What is the primary purpose of adding redundancy in a fault tree?",
+        options:{a:"To reduce the severity of harm if the top event occurs",b:"To convert singleton minimal cut sets into pairs, reducing the top-event probability",c:"To add more OR gates, increasing the number of paths to failure",d:"To improve detection of failures after they occur"},correct:"b",
+        tip:"Redundancy means parallel backup components. Think about how this changes the fault tree structure.",
+        explanations:{a:"WRONG. Redundancy reduces the probability of the top event occurring, not the severity of harm if it does occur. Severity reduction requires different measures.",b:"CORRECT. Adding redundancy for a basic event A means both A and its backup A' must fail. This changes {A} from a singleton MCS to {A,A'}, an AND relationship. If P(A) = p, then P(A AND A') = p^2, which is orders of magnitude smaller.",c:"WRONG. Adding OR gates would increase the number of paths to failure, making the system less safe. Redundancy adds AND gates (both must fail).",d:"WRONG. Improving detection is the role of monitoring and detection controls (Type 2 and 3 in FMEA). Redundancy prevents the top event rather than detecting failures."}},
+      { id:"ra-14", question:"In HAZOP, which guideword combined with a parameter would identify the deviation 'corrosion of hull materials of a storage tank'?",
+        options:{a:"No + Pressure",b:"Reverse + Flow",c:"More + Corrosion",d:"Other than + Temperature"},correct:"c",
+        tip:"Guidewords modify parameters: 'More' means quantitative increase, 'No' means complete negation, 'Reverse' means opposite of design intent.",
+        explanations:{a:"WRONG. 'No + Pressure' would identify loss of pressure in the tank, not corrosion of hull materials.",b:"WRONG. 'Reverse + Flow' would identify flow going in the opposite direction of design intent, not material degradation.",c:"CORRECT. 'More + Corrosion' identifies an increase in corrosion beyond normal levels, leading to hull material degradation. This is the correct guideword-parameter combination.",d:"WRONG. 'Other than + Temperature' would identify unexpected temperature conditions, not corrosion of materials."}}
+    ]
+  },
+  "life-cycle-analysis": {
+    id: "life-cycle-analysis", name: "Life Cycle Analysis", shortName: "LCA", color: "#2ecc71",
+    questions: [
+      { id:"lca-01", question:"A company conducts a quick scan of a product's impact using average data to identify major hotspots. What type of LCA is this?",
+        options:{a:"Attributional LCA",b:"Consequential LCA",c:"Full LCA",d:"Screening LCA"},correct:"d",
+        tip:"Think about what distinguishes a quick-and-dirty overview from a thorough assessment.",
+        explanations:{a:"WRONG. Attributional LCA describes the environmental flows to/from a product system as it currently exists. It's a methodological approach, not a level of detail.",b:"WRONG. Consequential LCA models how environmental flows change as a consequence of decisions. It's also a methodological approach, not about the depth of analysis.",c:"WRONG. A full LCA is a detailed, thorough analysis with extensive site-specific data and much more time/effort than a quick scan.",d:"CORRECT. A screening LCA is a quick-scan assessment using average/generic data to identify major hotspots. It provides a high-level overview to prioritize further study."}},
+      { id:"lca-02", question:"Why is defining a functional unit important in LCA?",
+        options:{a:"It allows valid comparison between alternatives",b:"It describes the product's weight",c:"It ensures energy efficiency",d:"It limits the study's cost"},correct:"a",
+        tip:"The functional unit is about what function the product delivers, not its physical properties.",
+        explanations:{a:"CORRECT. The functional unit specifies the function delivered and enables valid comparison between product alternatives. Without it, you'd be comparing apples to oranges.",b:"WRONG. Weight is a physical property, not a functional unit. A functional unit describes the service/function provided (e.g., 'covering 1 m2 of wall for 10 years').",c:"WRONG. Energy efficiency might be an aspect of the functional unit but is not the reason for defining one.",d:"WRONG. The functional unit does not limit study cost. It defines what is being studied to ensure comparability."}},
+      { id:"lca-03", question:"What do the boxes and arrows represent in an MFA flow chart?",
+        options:{a:"Energy and waste",b:"Processes and flows",c:"Resources and emissions",d:"Stocks and time"},correct:"b",
+        tip:"MFA stands for Material Flow Analysis. Think about what 'flows' through 'processes.'",
+        explanations:{a:"WRONG. Boxes don't represent energy and arrows don't represent waste. MFA tracks material through processes.",b:"CORRECT. Boxes = processes (where mass is transformed, stored, or distributed). Arrows = flows (transportation of materials through the system, measured as mass/time).",c:"WRONG. While resources and emissions may appear in an MFA, the boxes specifically represent processes and arrows represent flows of materials.",d:"WRONG. Stocks are accumulated quantities at a given time. While stocks exist in MFA, boxes represent processes, not stocks. Time is not represented by arrows."}},
+      { id:"lca-04", question:"What part of a product's life cycle does a 'cradle-to-grave' analysis consist of?",
+        options:{a:"End-of-life disposal is replaced by an upgrade, reuse, or recycling process",b:"From mining the primary materials to the manufacturing of the desired product",c:"From raw material extraction to disposal",d:"Transport and marketing"},correct:"c",
+        tip:"'Cradle' = raw material extraction (birth). 'Grave' = disposal (death). What's in between?",
+        explanations:{a:"WRONG. This describes cradle-to-cradle, where the 'grave' is replaced by a new 'cradle' through recycling/reuse.",b:"WRONG. This describes cradle-to-gate (from extraction to factory gate/manufacturing), which excludes use and end-of-life phases.",c:"CORRECT. Cradle-to-grave covers the full product life cycle: raw material extraction (cradle) through manufacturing, use, and disposal (grave).",d:"WRONG. Transport and marketing are only parts of the distribution phase. Cradle-to-grave encompasses the entire life cycle."}},
+      { id:"lca-05", question:"Which of the following is an example of a dissipative flow?",
+        options:{a:"Aluminum in a soda can",b:"Steel beam in a building",c:"Water stored in tanks",d:"Fertilizer sprayed on crops"},correct:"d",
+        tip:"Dissipative = materials dispersed into the environment during use. Concentrated = materials that can be contained.",
+        explanations:{a:"WRONG. Aluminum in a can is concentrated use -- you can collect and recycle the can. The material is contained.",b:"WRONG. A steel beam is concentrated use -- it stays in the building structure. It can be recovered at end-of-life.",c:"WRONG. Water in tanks is stored/concentrated -- it can be measured and contained.",d:"CORRECT. Fertilizer sprayed on crops is a dissipative flow -- it disperses into soil and groundwater. It cannot be recovered or contained after application. Other examples: salt on roads, tire wear, paint solvents."}},
+      { id:"lca-06", question:"Which diagram type emphasizes quantities of flows with arrow widths?",
+        options:{a:"Sankey diagram",b:"Flow chart",c:"Causal loop diagram",d:"Gantt chart"},correct:"a",
+        tip:"Think about which diagram makes the size of flows visually proportional.",
+        explanations:{a:"CORRECT. Sankey diagrams use arrow widths proportional to the size of flows, making it immediately visible which flows dominate. All ingoing flows equal all outgoing flows (mass conservation).",b:"WRONG. Flow charts show processes and their sequence but typically use uniform arrow widths. They don't emphasize relative quantities.",c:"WRONG. Causal loop diagrams show feedback relationships with +/- polarity arrows. They are qualitative and don't show flow quantities.",d:"WRONG. A Gantt chart shows project scheduling (tasks vs. time). It has nothing to do with material flows."}},
+      { id:"lca-07", question:"Which tool tracks the quality of data in LCA studies?",
+        options:{a:"Balance equation",b:"SWOT analysis",c:"Pedigree matrix",d:"Scenario matrix"},correct:"c",
+        tip:"The pedigree matrix scores data on 5 dimensions from 1 (best) to 5 (worst).",
+        explanations:{a:"WRONG. The balance equation (inputs = outputs + accumulation) checks mass conservation, not data quality.",b:"WRONG. SWOT analysis (Strengths, Weaknesses, Opportunities, Threats) is a strategic planning tool, not an LCA data quality tool.",c:"CORRECT. The pedigree matrix tracks data quality across 5 dimensions: reliability, completeness, temporal correlation, geographical correlation, and further technological correlation. Each scored 1 (best) to 5 (worst).",d:"WRONG. Scenario matrices are used for exploring future possibilities, not for assessing data quality in LCA."}},
+      { id:"lca-08", question:"Which definition is most commonly associated with sustainable development?",
+        options:{a:"Kyoto Protocol",b:"Paris Agreement",c:"Rio Declaration",d:"Brundtland Report"},correct:"d",
+        tip:"Think about which document from 1987 first defined sustainable development in a widely cited way.",
+        explanations:{a:"WRONG. The Kyoto Protocol (1997) is an international treaty on reducing greenhouse gas emissions, not the origin of the sustainable development definition.",b:"WRONG. The Paris Agreement (2015) set climate targets (limiting warming to 1.5-2C). It builds on sustainability concepts but didn't originate the definition.",c:"WRONG. The Rio Declaration (1992) established principles for sustainable development at the Earth Summit, but the foundational definition came earlier.",d:"CORRECT. The Brundtland Report (1987, 'Our Common Future') defined sustainable development as 'development that meets the needs of the present without compromising the ability of future generations to meet their own needs.' This is the most widely cited definition."}},
+      { id:"lca-09", question:"A process emits 24.3 kg of CO2, 0.009 kg of CFC-13, and 0.1 kg of N2O. Using GWP100 factors (CO2=1, CFC-13=15451, N2O=298), what is the total impact in kg CO2-equivalents?",
+        options:{a:"24.4 kg CO2-eq",b:"54.1 kg CO2-eq",c:"193.1 kg CO2-eq",d:"15,773.4 kg CO2-eq"},correct:"c",
+        tip:"Multiply each substance's mass by its characterization factor, then sum. Don't be fooled by the masses!",
+        explanations:{a:"WRONG. This would be roughly just the CO2 contribution (24.3). You're ignoring the huge impact of CFC-13 despite its tiny mass.",b:"WRONG. This is approximately CO2 + N2O (24.3 + 29.8) but misses the dominant contributor: CFC-13.",c:"CORRECT. CO2: 24.3 x 1 = 24.3. CFC-13: 0.009 x 15,451 = 139.1. N2O: 0.1 x 298 = 29.8. Total = 193.1 kg CO2-eq. Note: CFC-13 was only 0.04% of total mass but contributes 72% of the impact!",d:"WRONG. This is far too high. Check your multiplication -- 0.009 x 15,451 = 139, not 15,451."}},
+      { id:"lca-10", question:"What is the main purpose of normalization in LCA?",
+        options:{a:"To assign monetary values to environmental impacts",b:"To compare impacts across different categories on the same scale",c:"To reduce the number of impact categories",d:"To weight impacts by societal importance"},correct:"b",
+        tip:"Normalization divides by a reference value (e.g., per person per year). What does this enable?",
+        explanations:{a:"WRONG. Assigning monetary values is monetization, one approach to weighting. Normalization uses physical reference values, not monetary ones.",b:"CORRECT. Normalization converts characterized results to a common scale by dividing by a reference (e.g., one person's annual impact). This enables comparing different categories (climate change vs. acidification) on the same axis. Important: it does NOT say one impact is more important than another.",c:"WRONG. Normalization doesn't reduce the number of categories. All categories remain; they're just expressed in the same reference unit.",d:"WRONG. Weighting assigns importance based on societal/political preferences. Normalization simply rescales results without value judgments."}},
+      { id:"lca-11", question:"In a cradle-to-cradle approach, what happens at the end of a product's life?",
+        options:{a:"The product is disposed of in a landfill",b:"The product is incinerated for energy recovery",c:"The product is upgraded, reused, or recycled into a new product life",d:"The environmental impact is set to zero"},correct:"c",
+        tip:"Cradle-to-cradle replaces the 'grave' (disposal) with a new 'cradle' (beginning).",
+        explanations:{a:"WRONG. Landfill disposal is the 'grave' in cradle-to-grave. Cradle-to-cradle specifically avoids this.",b:"WRONG. Incineration is still an end-of-life disposal method (a form of 'grave'). Cradle-to-cradle aims to keep materials in use.",c:"CORRECT. In cradle-to-cradle, end-of-life disposal is replaced by upgrade, reuse, or recycling. The 'grave' becomes a new 'cradle' -- materials enter a new product life cycle. This is the core of circular economy thinking.",d:"WRONG. Impact is not set to zero. The recycling/reuse process itself has environmental impacts that must be assessed."}},
+      { id:"lca-12", question:"Which LCA phase involves classifying inventory results into impact categories and calculating characterization factors?",
+        options:{a:"Goal and Scope Definition",b:"Inventory Analysis (LCI)",c:"Impact Assessment (LCIA)",d:"Interpretation"},correct:"c",
+        tip:"The four phases are: Goal/Scope, Inventory, Impact Assessment, Interpretation. Which one converts mass flows to environmental impacts?",
+        explanations:{a:"WRONG. Goal and Scope defines the purpose, functional unit, and system boundaries. No calculations happen here.",b:"WRONG. Inventory Analysis quantifies material and energy flows (input/output data), but does not classify them into impact categories or apply characterization factors.",c:"CORRECT. Impact Assessment (LCIA) includes classification (sorting flows by impact category) and characterization (multiplying masses by characterization factors to get e.g., kg CO2-eq).",d:"WRONG. Interpretation analyzes results, checks completeness/consistency, conducts sensitivity analysis, and draws conclusions. It does not perform the impact calculations."}},
+      { id:"lca-13", question:"The Collingridge dilemma in the context of technology assessment states that:",
+        options:{a:"Early development has limited knowledge but high design freedom; later stages have good knowledge but design is locked in",b:"All technologies eventually converge to the same environmental impact",c:"Environmental assessment should only be done after commercialization",d:"It is impossible to assess the impact of any emerging technology"},correct:"a",
+        tip:"Named after David Collingridge -- it's about the tension between knowledge and the ability to influence design.",
+        explanations:{a:"CORRECT. The Collingridge dilemma describes the tension: when you CAN easily change a technology (early development), you DON'T KNOW enough about its impacts; when you DO know enough (after deployment), the technology is too embedded to change easily.",b:"WRONG. Technologies do not converge to the same impact. Different technologies have very different environmental profiles.",c:"WRONG. The whole point of the dilemma is that waiting until commercialization means it's too late to change the design. Assessment should happen early, despite limited data.",d:"WRONG. It's difficult but not impossible. Prospective LCA attempts to overcome this dilemma by assessing emerging technologies with limited but improving data."}},
+      { id:"lca-14", question:"A pedigree matrix score of 5 for 'Geographical correlation' means:",
+        options:{a:"Data comes from the exact area under study",b:"Data comes from a larger area that includes the study area",c:"Data comes from an area with similar production conditions",d:"Data comes from an unknown or distinctly different area"},correct:"d",
+        tip:"In the pedigree matrix, 1 = best quality, 5 = worst quality. What's the worst case for geographic data?",
+        explanations:{a:"WRONG. Data from the exact area under study would score 1 (best). Score 5 is the opposite extreme.",b:"WRONG. Data from a larger encompassing area would score 2 (still quite good).",c:"WRONG. Data from an area with similar conditions would score 3 or 4, not the worst score.",d:"CORRECT. Score 5 (worst) for geographical correlation means the data comes from an unknown or distinctly different area (e.g., using North American data for a Middle Eastern study, or OECD-Europe data for Russia)."}}
+    ]
+  },
+  "systems-thinking": {
+    id: "systems-thinking", name: "Systems Thinking", shortName: "ST", color: "#3498db",
+    questions: [
+      { id:"st-01", question:"What is the main difference between analysis and synthesis?",
+        options:{a:"Analysis does not lead to conclusions, synthesis does",b:"Analysis focuses on people, synthesis focuses on machines",c:"Analysis isolates parts; synthesis considers the whole system and interactions",d:"Analysis is used in design; synthesis is used in testing"},correct:"c",
+        tip:"Analysis = reductionism (break down). Synthesis = holism (understand the whole).",
+        explanations:{a:"WRONG. Both analysis and synthesis can lead to conclusions. The difference is in their approach, not their ability to conclude.",b:"WRONG. Neither is inherently about people or machines. Analysis breaks systems into parts; synthesis understands parts through their relations within the whole.",c:"CORRECT. Analysis (reductionism) breaks a system into parts and studies them in isolation. Synthesis (holism) identifies the whole, understands how it functions, and examines how parts are interconnected within it.",d:"WRONG. Both can be used in design and testing. The distinction is the methodological approach: parts-focused vs. whole-focused."}},
+      { id:"st-02", question:"Which of the following is a good indicator for assessing depletion in a stock-flow system?",
+        options:{a:"Emission-absorption ratio",b:"Harvest-regeneration ratio",c:"Turnover time",d:"Turnover-time ratio"},correct:"b",
+        tip:"For resource depletion, you need to compare extraction rate to the rate of natural replenishment.",
+        explanations:{a:"WRONG. Emission-absorption ratio measures sustainability of waste streams (whether pollution sinks are filling), not resource depletion.",b:"CORRECT. Harvest-regeneration ratio compares harvest rate to regeneration rate. If > 1.0, the harvest exceeds regeneration, meaning the resource stock is depleting unsustainably.",c:"WRONG. Turnover time measures how long it takes to replace a stock, but does not directly assess whether depletion is occurring.",d:"WRONG. This is not a standard indicator defined in the course. Harvest-regeneration ratio directly measures sustainable use."}},
+      { id:"st-03", question:"What is a key characteristic of a negative feedback loop?",
+        options:{a:"It increases instability",b:"It is often faster than positive feedback",c:"It leads to exponential growth",d:"It keeps things the same"},correct:"d",
+        tip:"Negative = balancing. Positive = reinforcing. Which one stabilizes?",
+        explanations:{a:"WRONG. Increasing instability is a characteristic of reinforcing (positive) feedback loops, not balancing (negative) ones.",b:"WRONG. Speed is not the distinguishing characteristic. Feedback loops can operate at various speeds regardless of type.",c:"WRONG. Exponential growth is caused by reinforcing (positive) feedback loops. Balancing loops oppose growth.",d:"CORRECT. A negative (balancing) feedback loop opposes change and keeps things the same. It self-corrects: when a variable deviates from its setpoint, the loop pushes it back. Example: body temperature regulation at 37C."}},
+      { id:"st-04", question:"What does the 'Rule of 70' in exponential growth imply?",
+        options:{a:"70% of systems will double every decade",b:"After 70 months, all growth stops",c:"Divide 70 by the annual growth rate to estimate doubling time",d:"Growth can only be linear up to 70%"},correct:"c",
+        tip:"The Rule of 70 is a shortcut: Doubling time = 70 / growth rate (%).",
+        explanations:{a:"WRONG. The Rule of 70 is about estimating doubling time, not about what percentage of systems double.",b:"WRONG. Growth does not stop after 70 months. The number 70 is used to divide by the growth rate percentage.",c:"CORRECT. Doubling time = 70 / growth rate (%). Example: 2% annual growth means doubling every 35 years (70/2). 10% growth means doubling every 7 years (70/10).",d:"WRONG. Exponential growth has no inherent 70% ceiling. The Rule of 70 is a calculation shortcut, not a limit on growth."}},
+      { id:"st-05", question:"Which of the following best describes a stock in systems thinking?",
+        options:{a:"A rule that changes the behavior of a system",b:"A flow of materials or energy",c:"An accumulation of a quantity that can increase or decrease over time",d:"An input or output over time that increases or decreases flows"},correct:"c",
+        tip:"Stocks persist if time stops. Flows vanish. Which answer describes something that accumulates?",
+        explanations:{a:"WRONG. A rule is part of a system's structure/interconnections, not a stock. Stocks are quantities, not rules.",b:"WRONG. A flow of materials or energy is a flow (by definition), not a stock. Flows are rates (mass/time), not accumulations.",c:"CORRECT. A stock is an accumulation: a store, a quantity that has built up over time. It can be seen, measured, or counted at any moment. Examples: water in a bathtub, money in a bank, population of a city.",d:"WRONG. This describes a flow -- something that increases or decreases a stock per time unit. The stock itself is the accumulated quantity."}},
+      { id:"st-06", question:"In systems thinking, feedback delays can lead to:",
+        options:{a:"Making systems easier to control",b:"Uncovering the deeper structures of the real system",c:"Obscuring the link between cause and effect",d:"Eliminating reinforcing loops"},correct:"c",
+        tip:"When cause and effect are separated by a long time, what happens to our ability to understand the system?",
+        explanations:{a:"WRONG. Delays make systems harder to control, not easier. The lag between action and result makes it difficult to calibrate responses.",b:"WRONG. Delays don't help uncover deeper structures -- they hide them. The separation between cause and effect makes root causes harder to identify.",c:"CORRECT. Feedback delays obscure the link between cause and effect. Example: frequent sun exposure in youth causes skin damage decades later -- the long delay makes it difficult to connect the cause (sun exposure) to the effect (skin cancer).",d:"WRONG. Delays don't eliminate reinforcing loops. They can make loops harder to detect and manage, but the loops continue to operate."}},
+      { id:"st-07", question:"Which assumption belongs to the classical (realist) paradigm, NOT systems thinking?",
+        options:{a:"Equivalence between cause and effect",b:"Phase transitions in processes",c:"Self-interaction within systems",d:"Constructivist view of knowledge"},correct:"a",
+        tip:"The classical paradigm has 5 assumptions: equivalence, continuity, mechanistic, elementaristic, realist. Systems thinking challenges each one.",
+        explanations:{a:"CORRECT. The equivalence assumption (cause proportionally equals effect) belongs to the classical realist paradigm. Systems thinking replaces it with bifurcations -- the idea that small causes can produce disproportionate effects (tipping points).",b:"WRONG. Phase transitions are the systems thinking counter-assumption to the classical continuity assumption. They show that change can be sudden and discontinuous.",c:"WRONG. Self-interaction is the systems thinking counter-assumption to the classical mechanistic presupposition. Systems adapt and generate autonomous states of order.",d:"WRONG. Constructivism is the systems thinking counter-assumption to the classical realist notion. It holds that we only have models of reality, not reality itself."}},
+      { id:"st-08", question:"In system paradigms, analysis is linked to:",
+        options:{a:"Holism and synthesis",b:"Reductionism and breaking systems into parts",c:"Non-linear causation",d:"Understanding entities through their relations within a whole"},correct:"b",
+        tip:"Analysis breaks things apart (reductionism). Synthesis puts things together (holism).",
+        explanations:{a:"WRONG. Holism and synthesis are the opposite of analysis. They represent the systems thinking approach of understanding wholes.",b:"CORRECT. Analysis is linked to reductionism -- the method of breaking a system into its constituent parts, studying them in isolation, and recombining them. It assumes the whole equals the sum of its parts.",c:"WRONG. Non-linear causation is a systems thinking concept that challenges the classical linear assumptions used in analysis.",d:"WRONG. Understanding entities through their relations within a whole is the definition of synthesis/holism, not analysis."}},
+      { id:"st-09", question:"A fish stock has a harvest rate of 150 tons/year and a natural regeneration rate of 100 tons/year. What is the harvest-regeneration ratio, and is this sustainable?",
+        options:{a:"0.67 -- sustainable",b:"1.5 -- not sustainable, stock is depleting",c:"50 -- not sustainable",d:"1.5 -- sustainable because it is close to 1.0"},correct:"b",
+        tip:"Harvest-regeneration ratio = harvest / regeneration. Sustainable if <= 1.0.",
+        explanations:{a:"WRONG. 0.67 would be 100/150 (regeneration/harvest), which is the inverse. The correct ratio is harvest/regeneration = 150/100 = 1.5.",b:"CORRECT. Harvest-regeneration ratio = 150/100 = 1.5. Since this is > 1.0, the harvest rate exceeds regeneration, meaning the stock is depleting unsustainably.",c:"WRONG. 50 would be the absolute difference (150-100), not the ratio. The ratio is 150/100 = 1.5.",d:"WRONG. While 1.5 is the correct ratio, it is NOT sustainable. Any value > 1.0 means harvest exceeds regeneration, leading to stock depletion."}},
+      { id:"st-10", question:"In a causal loop diagram, what does a positive (+) arrow from variable A to variable B mean?",
+        options:{a:"A causes B to increase (always)",b:"When A increases, B increases; when A decreases, B decreases (change in same direction)",c:"A and B are positively correlated over time",d:"A has a beneficial effect on B"},correct:"b",
+        tip:"Polarity indicates direction of change, not whether the effect is 'good' or 'bad.'",
+        explanations:{a:"WRONG. A positive arrow doesn't mean B always increases. It means B changes in the same direction as A. If A decreases, B also decreases.",b:"CORRECT. A positive (+) arrow means same-direction change: if A goes up, B goes up; if A goes down, B goes down. It's about the direction of change, not absolute increase.",c:"WRONG. Correlation over time is a statistical concept. CLD arrows represent causal mechanisms, not statistical correlations.",d:"WRONG. 'Positive' in a CLD refers to direction of change, not whether the effect is good or bad. A positive link from 'pollution' to 'disease' means more pollution causes more disease -- that's 'positive' in CLD terms but not beneficial."}},
+      { id:"st-11", question:"What kind of system behavior does a reinforcing feedback loop produce?",
+        options:{a:"Stability and oscillation around an equilibrium",b:"Gradual convergence to a fixed point",c:"Exponential growth or exponential decline",d:"Random fluctuations"},correct:"c",
+        tip:"Reinforcing = self-amplifying. What happens when change amplifies itself?",
+        explanations:{a:"WRONG. Stability and oscillation are produced by balancing (negative) feedback loops, not reinforcing ones.",b:"WRONG. Convergence to a fixed point is characteristic of balancing feedback. Reinforcing feedback diverges away from equilibrium.",c:"CORRECT. Reinforcing (positive) feedback loops produce exponential growth or exponential decline. They are self-amplifying: more leads to even more (growth) or less leads to even less (decline/collapse).",d:"WRONG. Random fluctuations would suggest no systematic feedback. Reinforcing loops produce systematic, accelerating change."}},
+      { id:"st-12", question:"If China's economy grows at 10% per year, approximately how often does it double?",
+        options:{a:"Every 3.5 years",b:"Every 7 years",c:"Every 10 years",d:"Every 14 years"},correct:"b",
+        tip:"Apply the Rule of 70: Doubling time = 70 / growth rate (%).",
+        explanations:{a:"WRONG. 70/10 = 7, not 3.5. A doubling time of 3.5 years would require 20% annual growth.",b:"CORRECT. Doubling time = 70/10 = 7 years. At 10% annual growth, the economy doubles every 7 years.",c:"WRONG. 10 years would correspond to 7% growth (70/7 = 10). At 10% growth, doubling is faster.",d:"WRONG. 14 years corresponds to 5% growth (70/5 = 14). At 10% growth, doubling is twice as fast."}},
+      { id:"st-13", question:"The Ohm's Law example (V = IR) is used in the course to illustrate which systems thinking concept?",
+        options:{a:"The constructivist view -- Ohm's Law is a model of reality, not reality itself",b:"The equivalence assumption -- voltage always equals current times resistance",c:"Non-linearity -- circuits always behave non-linearly",d:"Feedback delays -- electrical signals are always delayed"},correct:"a",
+        tip:"The realist says the world IS as described by laws. The constructivist says laws are models/approximations.",
+        explanations:{a:"CORRECT. Ohm's Law illustrates the constructivist counter-argument to the realist paradigm. The realist sees V=IR as objective truth about reality. The constructivist points out it's an empirical approximation that works for most materials but fails for a varistor (voltage-dependent resistor) or under extreme electric fields.",b:"WRONG. The equivalence assumption is about proportional cause-effect relationships, not about Ohm's Law specifically. Ohm's Law is used as an example of the realist/constructivist debate.",c:"WRONG. The course doesn't use Ohm's Law to illustrate non-linearity in circuits. It's used for the realist vs. constructivist epistemological debate.",d:"WRONG. Feedback delays are about temporal separation of cause and effect. Ohm's Law is not used to illustrate delays."}}
+    ]
+  },
+  "scba": {
+    id: "scba", name: "Social Cost-Benefit Analysis", shortName: "SCBA", color: "#9b59b6",
+    questions: [
+      { id:"scba-01", question:"Sensitivity analysis in SCBA is used to:",
+        options:{a:"Eliminate uncertainty",b:"Test how results change under different assumptions",c:"Guarantee positive NPVs",d:"Increase project benefits artificially"},correct:"b",
+        tip:"Sensitivity analysis doesn't remove uncertainty -- it reveals how robust your conclusions are.",
+        explanations:{a:"WRONG. Sensitivity analysis cannot eliminate uncertainty. Uncertainty is inherent in predictions about the future. It only shows how much results depend on assumptions.",b:"CORRECT. Sensitivity analysis tests how results change when key inputs (discount rate, costs, benefits) are varied. If small changes in assumptions cause large changes in NPV, the analysis is not robust.",c:"WRONG. Sensitivity analysis is a diagnostic tool, not a way to guarantee favorable outcomes. It may reveal that NPV is negative under plausible alternative assumptions.",d:"WRONG. Sensitivity analysis does not inflate benefits. It transparently examines how different assumptions affect outcomes."}},
+      { id:"scba-02", question:"Which is a caveat about using Kaldor-Hicks in SCBA?",
+        options:{a:"The automatic compensation in public projects",b:"Removing the need to study distributional effects and stakeholder impacts",c:"Compensation is rarely implemented",d:"The forbidding of non-market effects"},correct:"c",
+        tip:"Kaldor-Hicks says beneficiaries COULD compensate losers. But do they actually?",
+        explanations:{a:"WRONG. Compensation is NOT automatic. The Kaldor-Hicks criterion only requires that compensation is theoretically possible, not that it actually occurs.",b:"WRONG. The opposite is true -- the caveat is precisely that distributional effects and stakeholder impacts MUST still be studied because compensation doesn't actually happen.",c:"CORRECT. The critical caveat is that compensation is rarely implemented in practice. Kaldor-Hicks only requires that beneficiaries COULD compensate losers -- in reality, those who bear costs (e.g., homeowners near airports) are seldom actually compensated.",d:"WRONG. Kaldor-Hicks does not forbid non-market effects. SCBA explicitly includes non-market effects using valuation methods like WTP and contingent valuation."}},
+      { id:"scba-03", question:"In Excel, how is Year 0 treated in the NPV() function?",
+        options:{a:"Include it inside the NPV() range",b:"Add/subtract it separately",c:"Ignore it; it is implicitly discounted",d:"Multiply it by (1+r) before entry"},correct:"b",
+        tip:"Excel's NPV() assumes cash flows start in period 1. What about the initial investment at period 0?",
+        explanations:{a:"WRONG. If you include Year 0 inside the NPV() range, Excel will treat it as a Period 1 cash flow and discount it by (1+r), which incorrectly discounts the initial investment.",b:"CORRECT. Year 0 must be added/subtracted separately: =NPV(rate, Year1:YearN) + Year0_cashflow. Since the initial investment happens now (not in the future), it should not be discounted.",c:"WRONG. Excel does not implicitly handle Year 0. If you ignore it, your NPV calculation will be wrong (missing the initial investment).",d:"WRONG. Multiplying by (1+r) would incorrectly inflate the initial cost. Year 0 should be taken at face value with no discounting."}},
+      { id:"scba-04", question:"A limitation of the IRR (Internal Rate of Return) in SCBA is that it...",
+        options:{a:"Often equals the NPV numerically",b:"Does not consider the initial costs of a project",c:"Does not account for the scale of a project",d:"Cannot effectively indicate the maximum costs of capital a project can bear while still breaking even"},correct:"c",
+        tip:"IRR gives a percentage return. What does a percentage fail to capture?",
+        explanations:{a:"WRONG. IRR is a percentage (e.g., 14%), while NPV is a monetary value (e.g., 53 euros). They are different metrics and rarely equal each other numerically.",b:"WRONG. IRR does consider initial costs -- it's the discount rate that makes NPV (including initial costs) equal to zero.",c:"CORRECT. IRR does not account for scale. A small project with 20% IRR and 200 euros net benefit may rank above a large project with 15% IRR and 2 million euros net benefit. For mutually exclusive projects, NPV is preferred.",d:"WRONG. IRR actually CAN indicate the maximum cost of capital (that's its definition: the rate where NPV=0). The limitation is about scale, not about cost of capital indication."}},
+      { id:"scba-05", question:"What is the main limitation of NPV?",
+        options:{a:"It is sensitive to the discount rate",b:"It is a percentage-based metric",c:"It ignores the time value of money",d:"It cannot be calculated in Excel"},correct:"a",
+        tip:"NPV is the gold standard but has one well-known weakness related to a key input parameter.",
+        explanations:{a:"CORRECT. NPV's main limitation is its sensitivity to the discount rate. A small change in the rate can flip a positive NPV to negative (e.g., the same project: NPV = +53 at 6% but NPV = -2 at 8%).",b:"WRONG. NPV is an absolute monetary value (e.g., 53 euros), NOT a percentage. IRR is the percentage-based metric.",c:"WRONG. NPV explicitly accounts for time value of money through discounting. That's its core feature.",d:"WRONG. NPV is easily calculated in Excel using the =NPV() function."}},
+      { id:"scba-06", question:"If a bus fare drops from 3.00 to 2.50 euros, and ridership increases from 8,000 to 10,000, what is the total gain in consumer surplus?",
+        options:{a:"4,500 euros",b:"5,000 euros",c:"8,000 euros",d:"9,000 euros"},correct:"a",
+        tip:"Use the Rule of Half: existing users gain + 1/2 x price drop x new users.",
+        explanations:{a:"CORRECT. Existing users: (3.00-2.50) x 8,000 = 4,000. New users (Rule of Half): 1/2 x (3.00-2.50) x (10,000-8,000) = 1/2 x 0.50 x 2,000 = 500. Total = 4,000 + 500 = 4,500 euros.",b:"WRONG. 5,000 = 0.50 x 10,000, which incorrectly applies the full price drop to ALL users including new ones. New users' average benefit is only half the price drop (Rule of Half).",c:"WRONG. 8,000 euros doesn't correspond to any correct calculation of the consumer surplus change.",d:"WRONG. 9,000 euros would result from ignoring the Rule of Half entirely and computing 0.50 x 10,000 + something. The correct method distinguishes existing from new users."}},
+      { id:"scba-07", question:"The introduction of ride-sharing services in a city impacts public transportation usage in the following way:",
+        options:{a:"As an indirect effect, it reduces the demand for public transportation",b:"As a direct effect, it increases the profitability of public transportation",c:"As an external effect, it decreases road congestion",d:"As a non-price mediated effect, it does not affect public transportation usage"},correct:"a",
+        tip:"Direct = primary market. Indirect = secondary/related markets. External = third parties outside the transaction.",
+        explanations:{a:"CORRECT. Ride-sharing operates in the transportation market. Its impact on public transport demand is an indirect effect -- it occurs in a related market as a consequence of the direct effect (ride-sharing adoption).",b:"WRONG. Ride-sharing typically reduces demand for public transport, decreasing profitability rather than increasing it. Also, this would be an indirect effect on a related market, not a direct effect.",c:"WRONG. Ride-sharing often increases road congestion (more cars), not decreases it. Also, congestion effects on non-users would be an external effect, but the question asks about public transport specifically.",d:"WRONG. Ride-sharing clearly affects public transportation usage by drawing riders away from buses/trains. This is a market-mediated indirect effect."}},
+      { id:"scba-08", question:"Which of the following is an example of an external cost in SCBA?",
+        options:{a:"Air pollution from increased traffic",b:"Higher construction expenses",c:"Wages of construction workers",d:"Maintenance contracts for operators"},correct:"a",
+        tip:"External costs affect third parties NOT involved in the transaction and are NOT reflected in market prices.",
+        explanations:{a:"CORRECT. Air pollution affects third parties (residents, the general public) who are not part of the transaction. It's not reflected in the price of using roads or vehicles -- it's an externality.",b:"WRONG. Construction expenses are direct costs borne by the project initiator. They are internal to the project, not external.",c:"WRONG. Wages are direct costs of the project, paid by the employer to workers. This is a normal market transaction, not an externality.",d:"WRONG. Maintenance contracts are direct operating costs agreed between contracting parties. They are internal market transactions."}},
+      { id:"scba-09", question:"A project has an initial cost of 4,500 euros and annual net benefits of 1,100 euros for 5 years. At which discount rate does the project become unfavorable?",
+        options:{a:"3%",b:"5%",c:"7%",d:"9%"},correct:"d",
+        tip:"Calculate NPV at each rate. The project becomes unfavorable when NPV turns negative.",
+        explanations:{a:"WRONG. At 3%, NPV = +537.68 (positive, project is favorable).",b:"WRONG. At 5%, NPV = +262.42 (positive, still favorable).",c:"WRONG. At 7%, NPV = +10.22 (barely positive, still favorable -- but very sensitive).",d:"CORRECT. At 9%, NPV = -221.38 (negative, project is unfavorable). The project's IRR is just above 7%. This demonstrates how sensitive NPV is to the discount rate."}},
+      { id:"scba-10", question:"The Value of a Statistical Life (VSL) is calculated as:",
+        options:{a:"Total project cost divided by lives saved",b:"WTP divided by risk reduction",c:"GDP per capita times remaining life years",d:"Insurance payout per fatality"},correct:"b",
+        tip:"VSL aggregates how much many people are willing to pay for a small reduction in mortality risk.",
+        explanations:{a:"WRONG. This would be cost-per-life-saved, a different metric. VSL is derived from willingness to pay.",b:"CORRECT. VSL = WTP / Risk Reduction. Example: if each worker pays 100 euros for a safety improvement that reduces annual fatality risk by 1/100,000, then VSL = 100 / 0.00001 = 10,000,000 euros.",c:"WRONG. This is a crude alternative measure sometimes called the human capital approach, but it's not how VSL is defined in SCBA.",d:"WRONG. Insurance payouts are contractual amounts, not reflections of societal willingness to pay for risk reduction."}},
+      { id:"scba-11", question:"What does a higher discount rate do to the NPV of a project with long-term benefits?",
+        options:{a:"Increases the NPV significantly",b:"Has no effect on long-term projects",c:"Decreases the NPV, making long-term benefits worth less today",d:"Only affects costs, not benefits"},correct:"c",
+        tip:"Discounting divides future values by (1+r)^t. What happens when r is large and t is large?",
+        explanations:{a:"WRONG. A higher discount rate reduces the present value of future cash flows, decreasing NPV.",b:"WRONG. Higher rates have the most dramatic effect on long-term projects because the discounting compounds over many years.",c:"CORRECT. Higher discount rates reduce the present value of future benefits more aggressively. For long-term projects (infrastructure, climate), benefits decades away are virtually worthless at high rates. This is why discount rate choice is ethically important.",d:"WRONG. The discount rate affects both future costs and future benefits equally. Both are discounted by (1+r)^t."}},
+      { id:"scba-12", question:"In a flood defense decision, building costs 20M euros, with 25% chance of severe flooding causing 10M damage with defense (or 100M without). What is the expected cost of building?",
+        options:{a:"20M euros",b:"22.5M euros",c:"25M euros",d:"30M euros"},correct:"b",
+        tip:"Expected Value = sum of (probability x outcome) for each scenario. Don't forget the build cost applies in all scenarios.",
+        explanations:{a:"WRONG. 20M only accounts for the build cost without flooding. There's a 25% chance of flooding which adds 10M in damages.",b:"CORRECT. EV(build) = 0.25 x (20M + 10M) + 0.75 x 20M = 0.25 x 30M + 0.75 x 20M = 7.5M + 15M = 22.5M. Compare to EV(don't build) = 0.25 x 100M = 25M. Building is cheaper in expected terms.",c:"WRONG. 25M is the expected cost of NOT building (0.25 x 100M = 25M), not of building.",d:"WRONG. 30M is the worst-case cost with defense (20M build + 10M flood damage), but this only happens 25% of the time."}},
+      { id:"scba-13", question:"Distributional weights in SCBA are used to:",
+        options:{a:"Ensure all stakeholders receive equal monetary compensation",b:"Give more weight to benefits accruing to lower-income groups",c:"Reduce the total number of stakeholders in the analysis",d:"Convert non-market goods to market prices"},correct:"b",
+        tip:"The formula w_i = (y_bar / y_i)^eta gives weight > 1 for below-average income groups.",
+        explanations:{a:"WRONG. Distributional weights don't ensure compensation. They adjust the analysis to reflect that a euro is worth more to a poor person than to a rich person.",b:"CORRECT. Distributional weights (w_i = (y_bar / y_i)^eta) assign higher weight to benefits for lower-income groups. This reflects the diminishing marginal utility of income: an extra euro provides more well-being to someone with low income.",c:"WRONG. Distributional weights don't reduce stakeholders. They adjust how benefits are valued across different income groups.",d:"WRONG. Converting non-market goods to prices is done through valuation methods (WTP, hedonic pricing), not distributional weights."}},
+      { id:"scba-14", question:"What distinguishes an external effect from an indirect effect in SCBA?",
+        options:{a:"External effects are always positive; indirect effects are always negative",b:"External effects affect third parties outside market transactions; indirect effects occur in related markets",c:"External effects only apply to environmental impacts; indirect effects apply to economic impacts",d:"There is no distinction; they are the same concept"},correct:"b",
+        tip:"Indirect = ripple through connected markets. External = spill over to parties outside ANY market transaction.",
+        explanations:{a:"WRONG. Both external and indirect effects can be positive or negative. Air pollution is a negative externality; knowledge spillovers are positive.",b:"CORRECT. Indirect effects occur in secondary/related markets (e.g., faster internet increases productivity in the labor market). External effects affect third parties not involved in ANY transaction (e.g., air pollution affects everyone's health regardless of whether they use the road).",c:"WRONG. External effects include economic impacts too (e.g., property value changes from noise). And indirect effects can be environmental.",d:"WRONG. They are distinct concepts. Indirect effects are market-mediated; external effects are outside market mechanisms entirely."}}
+    ]
+  },
+  "design-for-values": {
+    id: "design-for-values", name: "Design for Values", shortName: "DfV", color: "#f39c12",
+    questions: [
+      { id:"dfv-01", question:"The vacuum cleaner was designed to make life easier (less time on household tasks), however it did not result in less domestic work. Spending more time on household tasks is:",
+        options:{a:"An embedded value",b:"An intended value",c:"An intrinsic value",d:"A realized value"},correct:"d",
+        tip:"Intended = what designers wanted. Embedded = what the use plan delivers. Realized = what actually happens in practice.",
+        explanations:{a:"WRONG. An embedded value is what the technology delivers when used according to its use plan under normal conditions. The embedded value of the vacuum cleaner is efficiency in cleaning.",b:"WRONG. The intended value was making life easier (reducing domestic work). That's what the designers wanted to achieve.",c:"WRONG. An intrinsic value is a value that is valuable in itself (e.g., human dignity). This concept is about value incommensurability, not about the vacuum cleaner outcome.",d:"CORRECT. A realized value is what actually happens in real use. In practice, cleanliness standards rose, so people spent MORE time cleaning despite having a vacuum cleaner. The realized outcome (more domestic work) differs from the intended value (less work)."}},
+      { id:"dfv-02", question:"In Value Sensitive Design (VSD), which type of investigation is aimed at making tradeoffs between the various values?",
+        options:{a:"Conceptual investigation",b:"Empirical investigation",c:"Normative investigation",d:"Technical investigation"},correct:"a",
+        tip:"Empirical = understanding people. Conceptual = clarifying values and tradeoffs. Technical = analyzing/creating designs.",
+        explanations:{a:"CORRECT. Conceptual investigations aim at clarifying the values at stake and at making tradeoffs between the various values. This involves philosophical reasoning about what values mean and how they relate to each other.",b:"WRONG. Empirical investigations aim at understanding the contexts and experiences of people affected by the technology. They gather data about stakeholder needs and impacts, not reason about tradeoffs.",c:"WRONG. While 'normative' reasoning does involve value judgments, the course specifically names this as a conceptual investigation in the VSD framework. The practice exam answer key accepts this framing.",d:"WRONG. Technical investigations analyze designs and their operational principles to assess how well they support values, and to develop new innovative designs. They evaluate options, not reason about value tradeoffs abstractly."}},
+      { id:"dfv-03", question:"Which of the following is NOT typically a direct stakeholder in a design project?",
+        options:{a:"The engineers building the system",b:"The future generations impacted by the technology",c:"The regulators who set safety standards",d:"The users applying the technology"},correct:"b",
+        tip:"Direct stakeholders directly use/interact with the technology or have a formal role. Indirect stakeholders are affected indirectly.",
+        explanations:{a:"WRONG. Engineers building the system ARE direct stakeholders -- they directly interact with and create the technology.",b:"CORRECT. Future generations are NOT direct stakeholders because they do not directly use or interact with the current technology. They are indirect stakeholders -- affected by the technology but not directly involved in its use or development.",c:"WRONG. Regulators ARE direct stakeholders -- they have a formal role in overseeing and enforcing standards for the technology.",d:"WRONG. Users ARE direct stakeholders -- they directly use and interact with the technology."}},
+      { id:"dfv-04", question:"Which three layers does the value hierarchy consist of?",
+        options:{a:"Values, norms, articles",b:"Values, norms, design requirements",c:"Values, design requirements, articles",d:"Values, codes of conduct, norms"},correct:"b",
+        tip:"The hierarchy goes from abstract (top) to concrete (bottom). What are the three levels?",
+        explanations:{a:"WRONG. 'Articles' are not a layer in the value hierarchy. The bottom layer is design requirements.",b:"CORRECT. The value hierarchy (Van de Poel, 2013) has three layers: Values (top, abstract, e.g., animal welfare), Norms (middle, e.g., enough living space), and Design Requirements (bottom, concrete and measurable, e.g., 450 cm2 floor area per hen).",c:"WRONG. 'Articles' is not part of the hierarchy. The middle layer (norms) is missing from this option.",d:"WRONG. 'Codes of conduct' are professional ethics guidelines, not a layer in the value hierarchy. The three layers are values, norms, and design requirements."}},
+      { id:"dfv-05", question:"Why is value incommensurability a challenge for cost-benefit analysis?",
+        options:{a:"Because not all values can be compared on a common scale",b:"Because it complicates contingent validation",c:"Because monetary units cannot be used in social contexts",d:"Because this analysis avoids direct trade-offs between the relevant values"},correct:"a",
+        tip:"Incommensurable = cannot be measured on the same scale. What does CBA require?",
+        explanations:{a:"CORRECT. Value incommensurability means two or more values cannot be expressed or measured on a common scale. CBA requires converting everything to monetary units, which is impossible when values resist such conversion (e.g., 'how much money is your friendship worth?').",b:"WRONG. While contingent valuation has limitations, incommensurability is the broader problem -- some values fundamentally resist being placed on any common scale.",c:"WRONG. Monetary units CAN be used in social contexts (that's what SCBA does). The challenge is that some values resist monetary expression entirely.",d:"WRONG. CBA does make direct trade-offs -- that's its purpose. Incommensurability challenges this by suggesting some trade-offs are inappropriate or impossible."}},
+      { id:"dfv-06", question:"What does technological mediation mean in the context of design?",
+        options:{a:"Technologies always remain neutral intermediaries between users and the world",b:"Technologies only influence economic outcomes, not human behavior",c:"Technologies ensure that realized values always match intended values",d:"Technologies shape how people perceive the world and how they act in it"},correct:"d",
+        tip:"Mediation means actively shaping, not passively transmitting. Technologies are not neutral.",
+        explanations:{a:"WRONG. This is exactly what technological mediation REJECTS. Technologies are NOT neutral intermediaries -- they actively shape perception and action.",b:"WRONG. Technologies influence far more than economics. They shape moral decisions, daily behaviors, social interactions, and worldviews.",c:"WRONG. Technologies do not guarantee alignment between realized and intended values. The vacuum cleaner example shows they often diverge.",d:"CORRECT. Technological mediation means technologies actively shape how people perceive the world and how they act in it. They are impactful mediators, not neutral tools. This can be used deliberately through forcing (chainsaw two-hand switch), nudging (healthy food placement), or feedback (carbon footprint apps)."}},
+      { id:"dfv-07", question:"A principled argument for responsible innovation emphasizes:",
+        options:{a:"Democratic control",b:"Profit growth",c:"Efficiency gains",d:"Competitive advantage"},correct:"a",
+        tip:"The principled argument is about WHY innovation should be responsible, not what economic benefits it brings.",
+        explanations:{a:"CORRECT. The principled argument states that since innovations affect individuals and society to a large extent, people should have a say in their shaping. Innovation should be subject to democratic processes and safeguards.",b:"WRONG. Profit growth is an economic goal, not a principled argument for responsible innovation. Responsible innovation may sometimes conflict with pure profit maximization.",c:"WRONG. Efficiency gains are a consequentialist/instrumental benefit, not a principled argument. The principled argument is about democratic rights and legitimacy.",d:"WRONG. Competitive advantage is a business strategy concept, not a moral/principled argument for why innovation should be responsible."}},
+      { id:"dfv-08", question:"Responsiveness in innovation means:",
+        options:{a:"Anticipating the possible consequences of innovations",b:"Adapting to societal needs and new insights",c:"Involving all relevant stakeholders",d:"Reflection on the values, goals, and needs of the stakeholders"},correct:"b",
+        tip:"The four criteria are: Anticipation (predict), Inclusiveness (involve), Reflexivity (reflect), Responsiveness (adapt).",
+        explanations:{a:"WRONG. Anticipating consequences is the definition of Anticipation, not Responsiveness.",b:"CORRECT. Responsiveness means the innovation process adapts to societal needs and new insights that arise during development. Example: withdrawing the drug Vioxx after adverse effects were discovered post-market.",c:"WRONG. Involving all stakeholders is the definition of Inclusiveness, not Responsiveness.",d:"WRONG. Reflecting on values, goals, and needs describes Reflexivity, not Responsiveness."}},
+      { id:"dfv-09", question:"An energy-saving lightbulb is designed to embed sustainability. However, people leave it on 24/7 because it's cheap to run. What is 'leaving it on 24/7'?",
+        options:{a:"An intended value",b:"An embedded value",c:"A realized value",d:"A design requirement"},correct:"c",
+        tip:"The design INTENDS sustainability, the product EMBEDS efficiency. But what ACTUALLY happens in use?",
+        explanations:{a:"WRONG. The intended value was sustainability (reducing energy use). Leaving it on 24/7 is the opposite of what was intended.",b:"WRONG. The embedded value is energy efficiency (the bulb uses less energy per hour of operation). The behavior of leaving it on is about actual use patterns.",c:"CORRECT. The realized value is what actually happens in practice. People leaving the light on 24/7 negates the energy savings, so sustainability is NOT realized even though it was embedded in the design.",d:"WRONG. A design requirement would be something like 'the bulb must use less than 10W.' The behavior of leaving it on is about usage, not design specifications."}},
+      { id:"dfv-10", question:"Which value conflict resolution method involves revising design requirements in light of the values they are meant to specify?",
+        options:{a:"Cost-benefit analysis",b:"Multiple criteria analysis",c:"Thresholds",d:"Respecification"},correct:"d",
+        tip:"Think about which method changes HOW a value is defined/specified rather than trading off between values.",
+        explanations:{a:"WRONG. CBA expresses all values in monetary terms to compare them. It doesn't revise the specifications of values.",b:"WRONG. MCA scores options on multiple criteria with weights. It evaluates existing options, not revises specifications.",c:"WRONG. Thresholds set minimum acceptable levels. They don't revise the meaning of the value or its requirements.",d:"CORRECT. Respecification revises design requirements in light of the values they specify. Example: for refrigerant safety, changing the requirement from 'non-flammable coolant' to 'low explosion risk of the whole refrigerator' -- this resolved the conflict with environmental sustainability without weakening the underlying value of safety."}},
+      { id:"dfv-11", question:"Crash test dummies modeled only on average males (1.77m, 76kg) since the 1950s is an example of what kind of problem in design?",
+        options:{a:"A technical investigation failure",b:"A failure of empirical investigation -- not considering all stakeholders",c:"A conceptual investigation error",d:"A technological mediation issue"},correct:"b",
+        tip:"Which VSD investigation would have revealed that women and smaller people have different crash outcomes?",
+        explanations:{a:"WRONG. The technical investigation (analyzing how designs support values) was done -- crash tests were conducted. The problem was WHO was represented in those tests.",b:"CORRECT. This is a failure of empirical investigation. If designers had investigated the contexts and experiences of ALL people affected (including women), they would have discovered that female bodies respond differently in crashes. Women are 47% more likely to be seriously injured because designs weren't tested for them.",c:"WRONG. The conceptual understanding of safety was fine. The problem was not studying all relevant stakeholders empirically.",d:"WRONG. Technological mediation is about how technologies shape perception and action. This is about biased testing methodology, not mediation."}},
+      { id:"dfv-12", question:"The Eastern Scheldt storm surge barrier is an example of which value conflict resolution method?",
+        options:{a:"Cost-benefit analysis",b:"Thresholds",c:"Respecification",d:"Innovation"},correct:"d",
+        tip:"The barrier was a completely new technical option that didn't exist before, resolving the safety vs. ecology conflict.",
+        explanations:{a:"WRONG. CBA would compare costs and benefits of closing vs. not closing. It doesn't create a new option.",b:"WRONG. Thresholds would set minimum safety and ecology levels. They don't create new engineering solutions.",c:"WRONG. Respecification would redefine what safety or ecology means. The barrier is a new physical infrastructure, not a redefinition.",d:"CORRECT. Innovation resolves value conflicts by developing new technical options that didn't exist before. TU Delft students proposed a barrier normally open (preserving ecology/fishing) but closable during floods (ensuring safety). This creative engineering solution resolved the conflict between safety and ecological care."}},
+      { id:"dfv-13", question:"In the value hierarchy for laying hen housing, '450 cm2 floor area per hen' is an example of:",
+        options:{a:"A value",b:"A norm",c:"A design requirement",d:"An intended value"},correct:"c",
+        tip:"The three layers: Values (abstract) -> Norms (more specific) -> Design Requirements (concrete, measurable).",
+        explanations:{a:"WRONG. 'Animal welfare' is the value (top, abstract layer). 450 cm2 is too specific to be a value.",b:"WRONG. 'Enough living space' is the norm (middle layer). 450 cm2 is the concrete specification of that norm.",c:"CORRECT. '450 cm2 floor area per hen' is a design requirement -- the bottom layer of the hierarchy. It is concrete, measurable, and directly implementable. It specifies the norm 'enough living space' which serves the value 'animal welfare.'",d:"WRONG. An intended value is what designers intend to achieve (from the intended/embedded/realized framework). The value hierarchy uses values/norms/design requirements."}}
+    ]
+  },
+  "tech-strategies": {
+    id: "tech-strategies", name: "Tech Strategies", shortName: "TS", color: "#1abc9c",
+    questions: [
+      { id:"ts-01", question:"Which of the following is NOT a condition of patentability?",
+        options:{a:"Disclosure",b:"Industrial applicability",c:"Novelty",d:"Published articles"},correct:"d",
+        tip:"The 5 conditions are: novelty, inventive step, industrial applicability, patentable subject matter, and disclosure.",
+        explanations:{a:"WRONG. Disclosure IS a condition of patentability. The invention must be described clearly enough for a skilled person to reproduce it. This is the 'deal' -- society grants a monopoly in exchange for public disclosure.",b:"WRONG. Industrial applicability IS a condition. The invention must be practical, not purely theoretical.",c:"WRONG. Novelty IS a condition. The invention must not be anticipated by prior art.",d:"CORRECT. Published articles is NOT a condition of patentability. In fact, published articles create prior art that could INVALIDATE a patent's novelty. Publishing before filing a patent can destroy your own claim to novelty."}},
+      { id:"ts-02", question:"Copyright protection covers:",
+        options:{a:"Ideas",b:"Industrial processes",c:"Motion pictures",d:"Product names"},correct:"c",
+        tip:"Copyright protects EXPRESSIONS of ideas (creative works), not ideas themselves.",
+        explanations:{a:"WRONG. Copyright does NOT protect ideas. It protects the specific creative expression of an idea. Two people can independently write books about the same idea.",b:"WRONG. Industrial processes are protected by patents, not copyright. Copyright covers creative/artistic expression.",c:"CORRECT. Motion pictures (films) ARE covered by copyright. Copyright covers literary works, musical works, artistic works, motion pictures, software, photographs, and other creative expressions.",d:"WRONG. Product names are protected by trademarks, not copyright. Trademarks protect brand identifiers in commerce."}},
+      { id:"ts-03", question:"A 'patent troll' is typically defined as:",
+        options:{a:"An entity claiming an idea of another entity",b:"An entity enforcing patents without using the invention",c:"An entity pretending falsely to have a patent",d:"An entity trying to declare patents of other entities invalid"},correct:"b",
+        tip:"The troll metaphor: hiding under a bridge, waiting for companies to produce, then demanding a toll (licensing fee).",
+        explanations:{a:"WRONG. Claiming someone else's idea would be patent theft or fraud, not the troll concept. Trolls legally own patents.",b:"CORRECT. A patent troll acquires and enforces patents without ever using the invention themselves. They wait until companies are locked into a technology, then demand licensing fees or sue for infringement. Their entire business model is IP enforcement for profit.",c:"WRONG. Falsely claiming to have a patent would be fraud, not trolling. Trolls DO hold valid patents.",d:"WRONG. Trying to invalidate others' patents is a defensive legal strategy, not trolling. Trolls assert their own patents against others."}},
+      { id:"ts-04", question:"Which 'kind code' indicates a published European patent application?",
+        options:{a:"A",b:"E",c:"I",d:"B"},correct:"a",
+        tip:"A = Application, B = granted (B for 'Bestowed'). Remember the alphabetical order: A comes first (application), B comes second (granted).",
+        explanations:{a:"CORRECT. Kind code A indicates a published patent application (e.g., EP2136473 A2). The application has been filed and published but not yet granted.",b:"WRONG. E is not a standard kind code for European patents. The main codes are A (application) and B (granted).",c:"WRONG. I is not a standard kind code for European patents.",d:"WRONG. Kind code B indicates a GRANTED patent (e.g., EP2136473 B1), not an application. B-documents represent actual enforceable patent rights."}},
+      { id:"ts-05", question:"What is a de-facto standard?",
+        options:{a:"A market-adopted practice not formalized through standardization",b:"A regional regulation for product development",c:"A standard agreed upon but without consensus in SSOs",d:"A standard that must still be adopted by law"},correct:"a",
+        tip:"De facto = 'in fact' (by practice). De jure = 'by law' (by formal process).",
+        explanations:{a:"CORRECT. A de-facto standard is a practice adopted by the market through widespread use, NOT through a formal standardization process in an SSO. Examples: QWERTY keyboard layout, PDF format (before ISO adoption).",b:"WRONG. Regional regulations are de jure (legal) requirements, not de facto standards. They are mandated by authority, not adopted by market practice.",c:"WRONG. Standards without SSO consensus are not de-facto standards -- they would be informal proposals. De-facto standards emerge from market adoption.",d:"WRONG. A de-facto standard exists by practice regardless of law. If it must be adopted by law, it would be a mandatory/regulatory standard."}},
+      { id:"ts-06", question:"What specific risks threaten trade-secret protection?",
+        options:{a:"Patent trolls and prior-art searches",b:"Supply-chain delays and standards battles",c:"Independent discovery and reverse engineering",d:"Copyright strikes and brand dilution"},correct:"c",
+        tip:"Trade secrets have no legal exclusivity against someone who figures out the secret on their own.",
+        explanations:{a:"WRONG. Patent trolls attack patent holders, not trade secret holders. Prior art searches are relevant to patents, not trade secrets.",b:"WRONG. Supply-chain delays and standards battles are business/operational risks, not specific threats to trade-secret protection.",c:"CORRECT. The two specific risks to trade secrets are: (1) Independent discovery -- someone else invents the same thing independently (legal, no recourse), and (2) Reverse engineering -- someone analyzes your product to discover how it works (legal). Unlike patents, trade secrets provide no protection against these.",d:"WRONG. Copyright strikes protect creative expression, and brand dilution relates to trademarks. Neither specifically threatens trade secrets."}},
+      { id:"ts-07", question:"In the patenting timeline, when does the legal right actually arise?",
+        options:{a:"On the filing date, because priority and novelty are fixed then",b:"At 18 months, when the application is first published",c:"When the examiner issues a positive search opinion",d:"When the grant is published following the decision to grant"},correct:"d",
+        tip:"Filing fixes priority/novelty. Publication at 18 months reveals the application. But enforceable rights come only with the grant.",
+        explanations:{a:"WRONG. The filing date fixes priority (who filed first) and the date for assessing novelty, but does not create enforceable patent rights.",b:"WRONG. At 18 months, the application is published (Kind code A), making it public. But this is just disclosure -- no enforceable right yet.",c:"WRONG. A positive search opinion from the examiner is encouraging but is not the grant itself. The right arises only after the formal grant decision and its publication.",d:"CORRECT. The legal right arises when the grant is published (Kind code B). Only then does the patent holder have enforceable exclusive rights to the invention. Before publication of the grant, there is no legal right to exclude others."}},
+      { id:"ts-08", question:"Which of the following is NOT one of the six basic IP strategies discussed in the lecture?",
+        options:{a:"Preserving exclusivity",b:"Cross-licensing",c:"Creating intangible assets",d:"Patent pooling"},correct:"d",
+        tip:"The six strategies: preserve exclusivity, licensing out, cross-licensing, defensive patenting, create intangible assets, blocking technological routes.",
+        explanations:{a:"WRONG. Preserving exclusivity IS one of the six strategies. Example: Philips keeping its rotary shaver head patent to prevent competitors.",b:"WRONG. Cross-licensing IS one of the six strategies. Example: Nokia-OPPO 5G patent cross-licensing agreement.",c:"WRONG. Creating intangible assets IS one of the six strategies. Especially important for startups attracting VC funding.",d:"CORRECT. Patent pooling is NOT one of the six basic IP strategies. It is a separate arrangement where multiple patent holders pool patents for collective licensing. The six strategies are: (1) preserve exclusivity, (2) licensing out, (3) cross-licensing, (4) defensive patenting, (5) create intangible assets, (6) blocking technological routes."}},
+      { id:"ts-09", question:"Copyright is obtained:",
+        options:{a:"By filing an application with a government office",b:"By registering with a copyright office within 5 years of creation",c:"Automatically upon creation of the work",d:"Only after peer review and publication"},correct:"c",
+        tip:"Copyright is unique among IP types in how it is obtained. No filing or registration required.",
+        explanations:{a:"WRONG. Filing an application is how patents are obtained, not copyright. Copyright does not require any application.",b:"WRONG. While some countries have optional copyright registration for additional legal benefits, copyright itself arises automatically. No registration is required.",c:"CORRECT. Copyright comes into existence automatically upon creation of the work. No registration, application, or publication is needed. The moment you write, compose, or create an original work, it is copyrighted.",d:"WRONG. Peer review and publication are irrelevant to copyright. An unpublished draft is equally protected by copyright as a published bestseller."}},
+      { id:"ts-10", question:"Which IP type has infinite duration (as long as it is maintained)?",
+        options:{a:"Patent",b:"Copyright",c:"Design right",d:"Trademark"},correct:"d",
+        tip:"Most IP types expire. Which ones can be renewed indefinitely?",
+        explanations:{a:"WRONG. Patents last 20 years from filing date and cannot be renewed beyond that (although 'evergreening' with new patents is a strategy).",b:"WRONG. Copyright lasts a very long time (50+ years after author's death) but is not infinite.",c:"WRONG. Design rights last 10-25 years depending on jurisdiction.",d:"CORRECT. Trademarks can be renewed indefinitely as long as the mark remains in use and renewal fees are paid. Trade secrets are also potentially infinite but can be lost through independent discovery or reverse engineering."}},
+      { id:"ts-11", question:"Gore-Tex licensing its waterproof fabric technology to clothing manufacturers is an example of which IP strategy?",
+        options:{a:"Preserving exclusivity",b:"Licensing out",c:"Cross-licensing",d:"Blocking technological routes"},correct:"b",
+        tip:"Gore-Tex doesn't make all the jackets itself. It lets others use its technology for a fee.",
+        explanations:{a:"WRONG. Preserving exclusivity means keeping the patent and exploiting exclusively yourself (like Philips with its shaver). Gore-Tex allows many manufacturers to use its technology.",b:"CORRECT. Licensing out means allowing others to use your technology in exchange for licensing fees/royalties. Gore-Tex licenses its patented fabric to many different clothing manufacturers who produce Gore-Tex branded products.",c:"WRONG. Cross-licensing involves two companies exchanging patent rights. Gore-Tex has a one-way licensing arrangement (it licenses to manufacturers, not the other way around).",d:"WRONG. Blocking is about filing patents to prevent competitors from finding solutions. Gore-Tex actively wants others to use its technology (for a fee)."}},
+      { id:"ts-12", question:"Which of the following are SSO-developed standards characterized by?",
+        options:{a:"Mandatory adoption, compulsory participation, majority voting",b:"Voluntary adoption, voluntary participation, consensus-based decisions",c:"Government-mandated compliance, mandatory testing",d:"Proprietary control by the organization that developed them"},correct:"b",
+        tip:"SSO = Standards-Setting Organization. Think about the principles of open standardization.",
+        explanations:{a:"WRONG. SSO standards are NOT mandatory (unless incorporated into regulation). Participation is voluntary and decisions are by consensus, not majority voting.",b:"CORRECT. SSO standards have three key characteristics: voluntary adoption (organizations choose to comply), voluntary participation (companies choose to join the SSO), and consensus-based decisions (general agreement without sustained opposition).",c:"WRONG. Government mandates make standards regulatory, which is a separate process. SSO standards are voluntary unless specifically adopted into law.",d:"WRONG. Proprietary control would make it a proprietary/de-facto standard, not an SSO standard. SSOs develop open standards through multi-stakeholder consensus."}},
+      { id:"ts-13", question:"What is 'defensive patenting'?",
+        options:{a:"Patenting to attract venture capital investment",b:"Patenting to license technology to competitors",c:"Patenting to deter others from suing you -- 'mutual assured destruction'",d:"Patenting to block competitors from entering a market"},correct:"c",
+        tip:"'If you sue me, realize I can also sue you.' It's about deterrence, not exploitation.",
+        explanations:{a:"WRONG. Patenting to attract investment is the 'create intangible assets' strategy, not defensive patenting.",b:"WRONG. Licensing to competitors is the 'licensing out' strategy.",c:"CORRECT. Defensive patenting means building a patent portfolio so that if someone threatens to sue you, you can counter-sue. It's compared to 'mutual assured destruction' -- both parties have weapons, so neither uses them. Often aims at settlement rather than court.",d:"WRONG. Blocking competitors from entering a market is the 'blocking technological routes' strategy (blanketing/fencing), not defensive patenting."}},
+      { id:"ts-14", question:"The six principles of Open Standards (WTO) include all of the following EXCEPT:",
+        options:{a:"Transparency",b:"Coherence",c:"Profitability",d:"Development dimension"},correct:"c",
+        tip:"The six principles: Transparency, Openness, Impartiality and consensus, Effectiveness and relevance, Coherence, Development dimension.",
+        explanations:{a:"WRONG. Transparency IS one of the six principles. Standard development processes should be open and public.",b:"WRONG. Coherence IS one of the six principles. Standards should be compatible with other standards and avoid duplication.",c:"CORRECT. Profitability is NOT one of the six principles of open standards. The principles focus on fairness, openness, and effectiveness -- not on financial returns. The six are: Transparency, Openness, Impartiality and consensus, Effectiveness and relevance, Coherence, Development dimension.",d:"WRONG. Development dimension IS one of the six principles. It means considering the needs of developing countries in standardization."}}
+    ]
+  }
+};
+
+/* ==========================================
+   STATE
+   ========================================== */
+const state = {
+  currentScreen: 'landing',
+  selectedModules: [],
+  mode: null,
+  questions: [],
+  currentIndex: 0,
+  answers: {},
+  correctCount: 0,
+  examStartTime: null,
+  examTimeLimit: 90 * 60,
+  examTimeRemaining: 0,
+  timerInterval: null,
+  reviewFilter: 'all',
+  reviewQuestions: [],
+  reviewIndex: 0,
+  theme: localStorage.getItem('itec-theme') || 'light',
+  showTips: localStorage.getItem('itec-show-tips') !== 'false',
+  lastResults: null
+};
+
+/* ==========================================
+   SCREEN MANAGEMENT
+   ========================================== */
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + id).classList.add('active');
+  state.currentScreen = id;
+  window.scrollTo(0, 0);
+}
+
+function goHome() {
+  if (state.timerInterval) clearInterval(state.timerInterval);
+  state.timerInterval = null;
+  showScreen('landing');
+  renderLanding();
+}
+
+function goResults() { showScreen('results'); }
+
+/* ==========================================
+   MODALS
+   ========================================== */
+function openModal(id) {
+  document.getElementById(id).classList.add('active');
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('active');
+}
+
+function confirmExit(mode) {
+  if (mode === 'quiz' || mode === 'exam') {
+    openModal('modal-exit');
+  } else {
+    goHome();
+  }
+}
+
+function forceExit() {
+  closeModal('modal-exit');
+  goHome();
+}
+
+function confirmSubmitExam() {
+  const answered = Object.keys(state.answers).length;
+  const total = state.questions.length;
+  document.getElementById('modal-submit-text').textContent =
+    `You have answered ${answered} of ${total} questions. Submit?`;
+  openModal('modal-submit-exam');
+}
+
+function doSubmitExam() {
+  closeModal('modal-submit-exam');
+  submitExam();
+}
+
+/* ==========================================
+   THEME
+   ========================================== */
+function toggleTheme() {
+  state.theme = state.theme === 'light' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', state.theme);
+  localStorage.setItem('itec-theme', state.theme);
+  document.getElementById('theme-toggle').textContent = state.theme === 'light' ? 'Dark Mode' : 'Light Mode';
+}
+
+/* ==========================================
+   TIP SETTINGS
+   ========================================== */
+function toggleShowTips(checked) {
+  state.showTips = checked;
+  localStorage.setItem('itec-show-tips', checked ? 'true' : 'false');
+}
+
+function toggleQuestionTip(prefix) {
+  const tipEl = document.getElementById(prefix + '-tip');
+  const btnEl = document.getElementById(prefix + '-tip-toggle');
+  if (tipEl.classList.contains('hidden')) {
+    tipEl.classList.remove('hidden');
+    btnEl.textContent = 'Hide tip';
+  } else {
+    tipEl.classList.add('hidden');
+    btnEl.textContent = 'Show tip';
+  }
+}
+
+/* ==========================================
+   LANDING SCREEN
+   ========================================== */
+function renderLanding() {
+  const grid = document.getElementById('module-grid');
+  grid.innerHTML = '';
+  const allModules = Object.keys(QUESTIONS);
+  Object.values(QUESTIONS).forEach(mod => {
+    const qCount = mod.questions.length;
+    const best = localStorage.getItem('itec-best-' + mod.id);
+    const card = document.createElement('div');
+    card.className = 'module-card' + (state.selectedModules.includes(mod.id) ? ' selected' : '');
+    card.onclick = () => toggleModule(mod.id);
+    card.innerHTML = `
+      <div class="mod-dot" style="background:${mod.color}"></div>
+      <div class="mod-info">
+        <div class="mod-name">${mod.name}</div>
+        <div class="mod-count">${qCount} question${qCount !== 1 ? 's' : ''}</div>
+        ${best ? `<div class="mod-best">Best: ${best}%</div>` : ''}
+      </div>
+      <div class="mod-check">${state.selectedModules.includes(mod.id) ? '&#10003;' : ''}</div>
+    `;
+    grid.appendChild(card);
+  });
+
+  // Select All button
+  const selAllBtn = document.getElementById('select-all-btn');
+  if (state.selectedModules.length === allModules.length) {
+    selAllBtn.textContent = 'Deselect All';
+    selAllBtn.className = 'select-all-btn deselect';
+  } else {
+    selAllBtn.textContent = 'Select All';
+    selAllBtn.className = 'select-all-btn';
+  }
+
+  // Tips toggle
+  document.getElementById('show-tips-toggle').checked = state.showTips;
+
+  updateStartButtons();
+}
+
+function toggleModule(id) {
+  const idx = state.selectedModules.indexOf(id);
+  if (idx >= 0) state.selectedModules.splice(idx, 1);
+  else state.selectedModules.push(id);
+  renderLanding();
+}
+
+function toggleSelectAll() {
+  const allModules = Object.keys(QUESTIONS);
+  if (state.selectedModules.length === allModules.length) {
+    state.selectedModules = [];
+  } else {
+    state.selectedModules = [...allModules];
+  }
+  renderLanding();
+}
+
+function updateStartButtons() {
+  const hasSelection = state.selectedModules.length > 0;
+  const totalQs = state.selectedModules.reduce((sum, id) => sum + QUESTIONS[id].questions.length, 0);
+  const allModules = Object.keys(QUESTIONS);
+
+  // Practice button
+  const practiceBtn = document.getElementById('btn-practice');
+  const practiceSub = document.getElementById('practice-sub');
+  practiceBtn.disabled = !hasSelection || totalQs === 0;
+  practiceSub.textContent = hasSelection && totalQs > 0 ? `${totalQs} questions` : '';
+
+  // Exam simulation button (works with any selection)
+  const examBtn = document.getElementById('btn-exam');
+  const examSub = document.getElementById('exam-sub');
+  if (hasSelection && totalQs > 0) {
+    const examQCount = state.selectedModules.reduce((sum, id) => {
+      return sum + Math.min(8, QUESTIONS[id].questions.length);
+    }, 0);
+    const examMins = Math.round(examQCount * 1.875);
+    examBtn.disabled = false;
+    examSub.textContent = `${examQCount} Qs, ${examMins} min`;
+  } else {
+    examBtn.disabled = true;
+    examSub.textContent = '';
+  }
+}
+
+/* ==========================================
+   SHUFFLE
+   ========================================== */
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/* ==========================================
+   START QUIZ
+   ========================================== */
+function startFullExam() {
+  state.selectedModules = [...Object.keys(QUESTIONS)];
+  renderLanding();
+  startQuiz('exam');
+}
+
+function startQuiz(mode) {
+  state.mode = mode;
+  state.answers = {};
+  state.correctCount = 0;
+  state.currentIndex = 0;
+
+  if (mode === 'exam') {
+    // Exam: up to 8 random per selected module
+    let qs = [];
+    state.selectedModules.forEach(id => {
+      const mod = QUESTIONS[id];
+      const shuffled = shuffle(mod.questions);
+      const picked = shuffled.slice(0, 8).map(q => ({ ...q, moduleId: mod.id, moduleName: mod.name, moduleColor: mod.color }));
+      qs = qs.concat(picked);
+    });
+    state.questions = shuffle(qs);
+    const examMins = Math.round(state.questions.length * 1.875);
+    state.examTimeLimit = examMins * 60;
+    state.examTimeRemaining = state.examTimeLimit;
+    state.examStartTime = Date.now();
+    showScreen('exam');
+    startTimer();
+    renderExamQuestion();
+    renderExamNavigator();
+  } else {
+    // Practice: all questions from selected modules
+    let qs = [];
+    state.selectedModules.forEach(id => {
+      const mod = QUESTIONS[id];
+      mod.questions.forEach(q => {
+        qs.push({ ...q, moduleId: mod.id, moduleName: mod.name, moduleColor: mod.color });
+      });
+    });
+    state.questions = shuffle(qs);
+    showScreen('quiz');
+    renderQuizQuestion();
+  }
+}
+
+/* ==========================================
+   PRACTICE MODE
+   ========================================== */
+function renderQuizQuestion() {
+  const q = state.questions[state.currentIndex];
+  const total = state.questions.length;
+  const answered = Object.keys(state.answers).length;
+
+  document.getElementById('quiz-progress').textContent = `Question ${state.currentIndex + 1} of ${total}`;
+  document.getElementById('quiz-module-badge').textContent = q.moduleName;
+  document.getElementById('quiz-module-badge').style.background = q.moduleColor;
+  document.getElementById('quiz-score').textContent = `Score: ${state.correctCount}/${answered}`;
+  document.getElementById('quiz-progress-bar').style.width = ((state.currentIndex + 1) / total * 100) + '%';
+  document.getElementById('quiz-question').textContent = q.question;
+  document.getElementById('quiz-tip').innerHTML = `<strong>Tip:</strong> ${q.tip}`;
+
+  // Tip visibility
+  const tipEl = document.getElementById('quiz-tip');
+  const tipBtn = document.getElementById('quiz-tip-toggle');
+  if (state.showTips) {
+    tipEl.classList.remove('hidden');
+    tipBtn.textContent = 'Hide tip';
+  } else {
+    tipEl.classList.add('hidden');
+    tipBtn.textContent = 'Show tip';
+  }
+
+  const optionsDiv = document.getElementById('quiz-options');
+  optionsDiv.innerHTML = '';
+  ['a', 'b', 'c', 'd'].forEach(letter => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `<span class="option-letter">${letter.toUpperCase()}</span><span class="option-text">${q.options[letter]}</span>`;
+    btn.onclick = () => handlePracticeAnswer(q, letter);
+    optionsDiv.appendChild(btn);
+  });
+
+  document.getElementById('quiz-feedback').className = 'feedback-box';
+  document.getElementById('quiz-feedback').innerHTML = '';
+  document.getElementById('btn-next').style.display = 'none';
+}
+
+function handlePracticeAnswer(q, selected) {
+  if (state.answers[q.id]) return; // already answered
+
+  const isCorrect = selected === q.correct;
+  state.answers[q.id] = { selected, correct: isCorrect };
+  if (isCorrect) state.correctCount++;
+
+  // Update score display
+  const answered = Object.keys(state.answers).length;
+  document.getElementById('quiz-score').textContent = `Score: ${state.correctCount}/${answered}`;
+
+  // Highlight options
+  const buttons = document.querySelectorAll('#quiz-options .option-btn');
+  buttons.forEach((btn, i) => {
+    const letter = ['a', 'b', 'c', 'd'][i];
+    btn.classList.add('disabled');
+    btn.onclick = null;
+    if (letter === q.correct) btn.classList.add('correct');
+    if (letter === selected && !isCorrect) btn.classList.add('wrong');
+  });
+
+  // Show feedback
+  const fb = document.getElementById('quiz-feedback');
+  fb.className = 'feedback-box show ' + (isCorrect ? 'correct-feedback' : 'wrong-feedback');
+  fb.innerHTML = `
+    <div class="fb-title">${isCorrect ? 'Correct!' : 'Incorrect'}</div>
+    <div class="fb-explanation">${q.explanations[selected]}</div>
+    ${!isCorrect ? `<div class="fb-explanation" style="margin-top:0.5rem;"><strong>Correct answer (${q.correct.toUpperCase()}):</strong> ${q.explanations[q.correct]}</div>` : ''}
+  `;
+
+  // Show next button (or finish)
+  const btn = document.getElementById('btn-next');
+  btn.style.display = 'inline-flex';
+  btn.textContent = state.currentIndex < state.questions.length - 1 ? 'Next Question' : 'See Results';
+}
+
+function nextQuestion() {
+  state.currentIndex++;
+  if (state.currentIndex >= state.questions.length) {
+    showResults();
+  } else {
+    renderQuizQuestion();
+  }
+}
+
+/* ==========================================
+   EXAM MODE
+   ========================================== */
+function renderExamQuestion() {
+  const q = state.questions[state.currentIndex];
+  const total = state.questions.length;
+
+  document.getElementById('exam-progress').textContent = `Question ${state.currentIndex + 1} of ${total}`;
+  document.getElementById('exam-module-badge').textContent = q.moduleName;
+  document.getElementById('exam-module-badge').style.background = q.moduleColor;
+  document.getElementById('exam-progress-bar').style.width = ((state.currentIndex + 1) / total * 100) + '%';
+  document.getElementById('exam-question').textContent = q.question;
+
+  const optionsDiv = document.getElementById('exam-options');
+  optionsDiv.innerHTML = '';
+  const existing = state.answers[q.id];
+  ['a', 'b', 'c', 'd'].forEach(letter => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn' + (existing && existing.selected === letter ? ' selected' : '');
+    btn.innerHTML = `<span class="option-letter">${letter.toUpperCase()}</span><span class="option-text">${q.options[letter]}</span>`;
+    btn.onclick = () => handleExamAnswer(q, letter);
+    optionsDiv.appendChild(btn);
+  });
+
+  renderExamNavigator();
+}
+
+function handleExamAnswer(q, selected) {
+  state.answers[q.id] = { selected, correct: selected === q.correct };
+  // Re-render to update selection visual
+  const buttons = document.querySelectorAll('#exam-options .option-btn');
+  buttons.forEach((btn, i) => {
+    const letter = ['a', 'b', 'c', 'd'][i];
+    btn.className = 'option-btn' + (letter === selected ? ' selected' : '');
+  });
+  renderExamNavigator();
+}
+
+function examPrev() {
+  if (state.currentIndex > 0) { state.currentIndex--; renderExamQuestion(); }
+}
+
+function examNext() {
+  if (state.currentIndex < state.questions.length - 1) { state.currentIndex++; renderExamQuestion(); }
+}
+
+function examJumpTo(idx) {
+  state.currentIndex = idx;
+  renderExamQuestion();
+}
+
+function renderExamNavigator() {
+  const nav = document.getElementById('exam-navigator');
+  nav.innerHTML = '';
+  state.questions.forEach((q, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'nav-dot';
+    if (state.answers[q.id]) dot.classList.add('answered');
+    if (i === state.currentIndex) dot.classList.add('current');
+    dot.textContent = i + 1;
+    dot.onclick = () => examJumpTo(i);
+    nav.appendChild(dot);
+  });
+}
+
+function startTimer() {
+  if (state.timerInterval) clearInterval(state.timerInterval);
+  updateTimerDisplay();
+  state.timerInterval = setInterval(() => {
+    const elapsed = Math.floor((Date.now() - state.examStartTime) / 1000);
+    state.examTimeRemaining = Math.max(0, state.examTimeLimit - elapsed);
+    updateTimerDisplay();
+    if (state.examTimeRemaining <= 0) {
+      clearInterval(state.timerInterval);
+      submitExam();
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const mins = Math.floor(state.examTimeRemaining / 60);
+  const secs = state.examTimeRemaining % 60;
+  const el = document.getElementById('exam-timer');
+  el.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  el.classList.toggle('warning', state.examTimeRemaining < 300);
+}
+
+function submitExam() {
+  if (state.timerInterval) clearInterval(state.timerInterval);
+  state.timerInterval = null;
+  // Fill in correctCount
+  state.correctCount = Object.values(state.answers).filter(a => a.correct).length;
+  showResults();
+}
+
+/* ==========================================
+   RESULTS
+   ========================================== */
+function showResults() {
+  state.correctCount = Object.values(state.answers).filter(a => a.correct).length;
+  const total = state.questions.length;
+  const pct = total > 0 ? Math.round(state.correctCount / total * 100) : 0;
+
+  document.getElementById('score-big').textContent = pct + '%';
+  document.getElementById('score-detail').textContent = `${state.correctCount} / ${total} correct`;
+
+  // Grade (only for exam mode with 48 questions)
+  const gradeEl = document.getElementById('grade-display');
+  if (state.mode === 'exam' && total === 48) {
+    const grade = state.correctCount < 16 ? 1 : Math.round((10 - (48 - state.correctCount) * 0.27) * 10) / 10;
+    gradeEl.textContent = `Grade: ${grade.toFixed(1)}`;
+    gradeEl.className = 'grade-display ' + (grade >= 5.5 ? 'grade-pass' : 'grade-fail');
+    gradeEl.style.display = 'inline-block';
+  } else {
+    gradeEl.style.display = 'none';
+  }
+
+  // Score circle color
+  const circle = document.getElementById('score-circle');
+  circle.style.borderColor = pct >= 75 ? 'var(--correct)' : pct >= 55 ? 'var(--warning)' : 'var(--wrong)';
+
+  // Module breakdown
+  const breakdown = document.getElementById('module-breakdown');
+  breakdown.innerHTML = '<h3>Per Module</h3>';
+  const byModule = {};
+  state.questions.forEach(q => {
+    if (!byModule[q.moduleId]) byModule[q.moduleId] = { correct: 0, total: 0, name: q.moduleName, color: q.moduleColor };
+    byModule[q.moduleId].total++;
+    if (state.answers[q.id] && state.answers[q.id].correct) byModule[q.moduleId].correct++;
+  });
+
+  Object.values(byModule).forEach(m => {
+    const mPct = m.total > 0 ? Math.round(m.correct / m.total * 100) : 0;
+    breakdown.innerHTML += `
+      <div class="module-bar-row">
+        <span class="module-bar-label">${m.name}</span>
+        <div class="module-bar-track">
+          <div class="module-bar-fill" style="width:${mPct}%;background:${m.color}">${mPct}%</div>
+        </div>
+        <span class="module-bar-score">${m.correct}/${m.total}</span>
+      </div>
+    `;
+    // Save best
+    const key = 'itec-best-' + Object.keys(QUESTIONS).find(k => QUESTIONS[k].name === m.name);
+    const prev = parseInt(localStorage.getItem(key)) || 0;
+    if (mPct > prev) localStorage.setItem(key, mPct);
+  });
+
+  state.lastResults = { byModule };
+  showScreen('results');
+}
+
+/* ==========================================
+   REVIEW MODE
+   ========================================== */
+function startReview(filter) {
+  state.reviewFilter = filter;
+  if (filter === 'all') {
+    state.reviewQuestions = [...state.questions];
+  } else if (filter === 'wrong') {
+    state.reviewQuestions = state.questions.filter(q => state.answers[q.id] && !state.answers[q.id].correct);
+  } else {
+    // Module filter
+    state.reviewQuestions = state.questions.filter(q => q.moduleId === filter);
+  }
+  if (state.reviewQuestions.length === 0) {
+    alert(filter === 'wrong' ? 'No wrong answers to review!' : 'No questions to review.');
+    return;
+  }
+  state.reviewIndex = 0;
+  showScreen('review');
+  renderReviewFilters();
+  renderReviewQuestion();
+}
+
+function renderReviewFilters() {
+  const div = document.getElementById('review-filters');
+  div.innerHTML = '';
+
+  // General filters
+  [{ key: 'all', label: 'All' }, { key: 'wrong', label: 'Wrong Only' }].forEach(f => {
+    const btn = document.createElement('button');
+    btn.className = 'btn btn-secondary btn-small' + (state.reviewFilter === f.key ? ' active' : '');
+    btn.textContent = f.label;
+    btn.onclick = () => startReview(f.key);
+    div.appendChild(btn);
+  });
+
+  // Per-module filters
+  const modulesInSession = {};
+  state.questions.forEach(q => {
+    if (!modulesInSession[q.moduleId]) {
+      modulesInSession[q.moduleId] = { name: q.moduleName, color: q.moduleColor };
+    }
+  });
+
+  Object.entries(modulesInSession).forEach(([modId, mod]) => {
+    const btn = document.createElement('button');
+    btn.className = 'btn btn-secondary btn-small' + (state.reviewFilter === modId ? ' active' : '');
+    btn.innerHTML = `<span class="review-filter-module"><span class="review-filter-dot" style="background:${mod.color}"></span>${mod.name}</span>`;
+    btn.onclick = () => startReview(modId);
+    div.appendChild(btn);
+  });
+}
+
+function renderReviewQuestion() {
+  const q = state.reviewQuestions[state.reviewIndex];
+  const ans = state.answers[q.id];
+  const total = state.reviewQuestions.length;
+
+  document.getElementById('review-progress').textContent = `Question ${state.reviewIndex + 1} of ${total}`;
+  document.getElementById('review-count').textContent = `Showing ${total} of ${state.questions.length} questions`;
+
+  let html = `<div class="review-card">`;
+  html += `<span class="quiz-module-badge" style="background:${q.moduleColor};display:inline-block;margin-bottom:0.75rem;">${q.moduleName}</span>`;
+  html += `<p class="question-text">${q.question}</p>`;
+  html += `<div class="tip-box"><strong>Tip:</strong> ${q.tip}</div>`;
+
+  ['a', 'b', 'c', 'd'].forEach(letter => {
+    let cls = 'review-option';
+    let tag = '';
+    if (letter === q.correct) {
+      cls += ' is-correct';
+      if (ans && ans.selected === letter) tag = '<span class="your-answer-tag tag-correct">Your Answer</span>';
+    } else if (ans && ans.selected === letter) {
+      cls += ' is-wrong-selected';
+      tag = '<span class="your-answer-tag tag-wrong">Your Answer</span>';
+    }
+
+    html += `<div class="${cls}">
+      <span class="ro-letter">${letter.toUpperCase()}</span>
+      <div class="ro-body">
+        <div class="ro-text">${q.options[letter]} ${tag}</div>
+        <div class="ro-explanation">${q.explanations[letter]}</div>
+      </div>
+    </div>`;
+  });
+
+  html += `</div>`;
+  document.getElementById('review-content').innerHTML = html;
+}
+
+function reviewPrev() {
+  if (state.reviewIndex > 0) { state.reviewIndex--; renderReviewQuestion(); window.scrollTo(0, 0); }
+}
+
+function reviewNext() {
+  if (state.reviewIndex < state.reviewQuestions.length - 1) { state.reviewIndex++; renderReviewQuestion(); window.scrollTo(0, 0); }
+}
+
+/* ==========================================
+   INIT
+   ========================================== */
+function init() {
+  document.documentElement.setAttribute('data-theme', state.theme);
+  document.getElementById('theme-toggle').textContent = state.theme === 'light' ? 'Dark Mode' : 'Light Mode';
+  renderLanding();
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>

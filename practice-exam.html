@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ITEC-2026 Practice Exam</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;transition:background .3s,color .3s}
+:root{--bg:#f5f6fa;--bg2:#fff;--text:#1a1a2e;--text2:#64748b;--border:#e2e8f0;--accent:#2563eb;--accent2:#1d4ed8;--ok:#16a34a;--ok-bg:#dcfce7;--err:#dc2626;--err-bg:#fee2e2;--warn:#f59e0b;--warn-bg:#fef3c7;--rad:10px;--sh:0 4px 12px rgba(0,0,0,.08)}
+[data-theme=dark]{--bg:#0f172a;--bg2:#1e293b;--text:#e2e8f0;--text2:#94a3b8;--border:#334155;--ok-bg:#052e16;--err-bg:#450a0a;--warn-bg:#451a03;--sh:0 4px 12px rgba(0,0,0,.4)}
+header{background:var(--bg2);border-bottom:1px solid var(--border);padding:.75rem 1.25rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+header h1{font-size:1.15rem;color:var(--accent)}
+header h1 span{color:var(--text2);font-weight:400;font-size:.85rem;margin-left:.4rem}
+.tbtn{background:var(--bg);border:1px solid var(--border);color:var(--text2);padding:.4rem .75rem;border-radius:6px;cursor:pointer;font-size:.85rem}
+.tbtn:hover{border-color:var(--accent);color:var(--accent)}
+.screen{display:none;max-width:860px;margin:0 auto;padding:1.25rem;animation:fi .25s ease}
+.screen.active{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:.65rem 1.5rem;border-radius:6px;font-size:.95rem;font-weight:600;cursor:pointer;border:none;transition:all .2s}
+.btn-p{background:var(--accent);color:#fff}.btn-p:hover{background:var(--accent2);transform:translateY(-1px)}
+.btn-p:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn-s{background:var(--bg);color:var(--text);border:1px solid var(--border)}.btn-s:hover{border-color:var(--accent);color:var(--accent)}
+.btn-sm{padding:.4rem .9rem;font-size:.85rem}
+
+/* Landing */
+.landing-intro{text-align:center;margin-bottom:1.5rem}.landing-intro h2{font-size:1.5rem;margin-bottom:.35rem}.landing-intro p{color:var(--text2);font-size:.95rem}
+.mode-row{display:flex;gap:.75rem;flex-wrap:wrap;justify-content:center;margin-top:1rem}
+.info-box{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rad);padding:1.25rem;margin-bottom:1.25rem}
+.info-box h3{margin-bottom:.5rem;font-size:1rem}.info-box p,.info-box li{font-size:.9rem;color:var(--text2);line-height:1.6}
+.info-box ul{padding-left:1.2rem;margin-top:.4rem}
+
+/* Quiz */
+.qh{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-bottom:.75rem}
+.qprog{font-size:.85rem;color:var(--text2);font-weight:500}
+.qmod{font-size:.75rem;font-weight:600;padding:.25rem .65rem;border-radius:20px;color:#fff}
+.qscore{font-size:.85rem;color:var(--text2)}
+.pbar{width:100%;height:4px;background:var(--border);border-radius:2px;margin-bottom:1.25rem;overflow:hidden}
+.pfill{height:100%;background:var(--accent);border-radius:2px;transition:width .3s}
+.qcard{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rad);padding:1.5rem;box-shadow:var(--sh)}
+.qtxt{font-size:1.05rem;font-weight:500;line-height:1.65;margin-bottom:1rem}
+.tip{background:var(--warn-bg);border-left:3px solid var(--warn);padding:.6rem .85rem;border-radius:0 6px 6px 0;margin-bottom:1.25rem;font-size:.88rem;line-height:1.5}
+.tip b{font-weight:600}
+.opts{display:flex;flex-direction:column;gap:.6rem;margin-bottom:1rem}
+.opt{display:flex;align-items:flex-start;gap:.75rem;width:100%;text-align:left;padding:.85rem 1rem;border:2px solid var(--border);border-radius:6px;background:var(--bg2);cursor:pointer;font-size:.95rem;line-height:1.5;transition:all .15s;color:var(--text)}
+.opt:hover:not(.dis){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 5%,var(--bg2))}
+.ol{display:flex;align-items:center;justify-content:center;min-width:28px;height:28px;border-radius:50%;background:var(--bg);border:1px solid var(--border);font-weight:700;font-size:.85rem;flex-shrink:0;margin-top:1px}
+.ot{flex:1}
+.opt.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--bg2))}.opt.sel .ol{background:var(--accent);color:#fff;border-color:var(--accent)}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}.opt.ok .ol{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.bad{border-color:var(--err);background:var(--err-bg)}.opt.bad .ol{background:var(--err);color:#fff;border-color:var(--err)}
+.opt.dis{cursor:default;opacity:.85}
+.fb{margin-top:1rem;padding:1rem;border-radius:6px;font-size:.9rem;line-height:1.6;display:none}
+.fb.show{display:block;animation:fi .25s ease}
+.fb.fb-ok{background:var(--ok-bg);border-left:3px solid var(--ok)}.fb.fb-err{background:var(--err-bg);border-left:3px solid var(--err)}
+.fb .fbt{font-weight:700;margin-bottom:.4rem}.fb .fbe{margin-bottom:.5rem}
+.qnav{display:flex;justify-content:flex-end;margin-top:1.25rem}
+
+/* Exam */
+.timer{font-size:1.1rem;font-weight:700;font-variant-numeric:tabular-nums;padding:.3rem .75rem;background:var(--bg2);border:1px solid var(--border);border-radius:6px}
+.timer.tw{color:var(--err);border-color:var(--err)}
+.enav{display:flex;align-items:center;justify-content:space-between;margin-top:1.25rem;gap:.75rem;flex-wrap:wrap}
+.earr{display:flex;gap:.5rem}
+.qnav-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:1rem;padding:1rem;background:var(--bg2);border:1px solid var(--border);border-radius:6px}
+@media(max-width:540px){.qnav-grid{grid-template-columns:repeat(6,1fr)}}
+.nd{width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:600;border-radius:4px;border:1px solid var(--border);background:var(--bg2);cursor:pointer;transition:all .15s;color:var(--text2)}
+.nd:hover{border-color:var(--accent)}.nd.ans{background:var(--accent);color:#fff;border-color:var(--accent)}.nd.cur{border-color:var(--warn);box-shadow:0 0 0 2px var(--warn)}
+
+/* Results */
+.rh{text-align:center;margin-bottom:2rem}
+.sc{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:150px;height:150px;border-radius:50%;border:6px solid var(--accent);margin:1rem auto}
+.sb{font-size:2.5rem;font-weight:800;line-height:1}.sd{font-size:.85rem;color:var(--text2);margin-top:.25rem}
+.gd{font-size:1.3rem;font-weight:700;margin-top:.75rem;padding:.4rem 1.2rem;border-radius:6px;display:inline-block}
+.gd-ok{background:var(--ok-bg);color:var(--ok)}.gd-fail{background:var(--err-bg);color:var(--err)}
+.mbr{margin-bottom:2rem}.mbr h3{margin-bottom:.75rem}
+.mrow{display:flex;align-items:center;gap:.75rem;margin-bottom:.6rem;font-size:.88rem}
+.mlbl{min-width:140px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mtrk{flex:1;height:22px;background:var(--bg);border-radius:11px;overflow:hidden;border:1px solid var(--border)}
+.mfil{height:100%;border-radius:11px;transition:width .5s;display:flex;align-items:center;justify-content:flex-end;padding-right:.5rem;font-size:.75rem;font-weight:700;color:#fff;min-width:32px}
+.msc{min-width:50px;text-align:right;font-weight:600;font-size:.85rem}
+.racts{display:flex;gap:.75rem;flex-wrap:wrap;justify-content:center}
+
+/* Review */
+.rvh{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem;margin-bottom:1rem}
+.rvf{display:flex;gap:.4rem;flex-wrap:wrap}
+.rvf .btn{padding:.35rem .75rem;font-size:.8rem}.rvf .btn.act{background:var(--accent);color:#fff;border-color:var(--accent)}
+.rvc{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rad);padding:1.5rem;box-shadow:var(--sh);margin-bottom:1rem}
+.ro{display:flex;align-items:flex-start;gap:.75rem;padding:.75rem .85rem;border-radius:6px;margin-bottom:.5rem;border:1px solid var(--border);font-size:.92rem;line-height:1.55}
+.ro.r-ok{background:var(--ok-bg);border-color:var(--ok)}.ro.r-bad{background:var(--err-bg);border-color:var(--err)}
+.rl{display:flex;align-items:center;justify-content:center;min-width:26px;height:26px;border-radius:50%;font-weight:700;font-size:.8rem;flex-shrink:0}
+.ro.r-ok .rl{background:var(--ok);color:#fff}.ro.r-bad .rl{background:var(--err);color:#fff}
+.ro:not(.r-ok):not(.r-bad) .rl{background:var(--bg);border:1px solid var(--border)}
+.rb{flex:1}.rt{font-weight:500;margin-bottom:.25rem}.rex{font-size:.85rem;color:var(--text2);line-height:1.5}
+.tag{font-size:.7rem;font-weight:700;text-transform:uppercase;padding:.15rem .45rem;border-radius:3px;margin-left:.5rem;vertical-align:middle}
+.tag-ok{background:var(--ok);color:#fff}.tag-bad{background:var(--err);color:#fff}
+.rvnav{display:flex;align-items:center;justify-content:space-between}
+footer{text-align:center;padding:1rem;font-size:.8rem;color:var(--text2);border-top:1px solid var(--border);margin-top:2rem}
+@media(max-width:480px){.qtxt{font-size:.98rem}.opt{padding:.75rem;font-size:.9rem}.mlbl{min-width:100px;font-size:.8rem}h2{font-size:1.2rem}}
+</style>
+</head>
+<body>
+<header>
+  <h1>ITEC-2026<span>Practice Exam</span></h1>
+  <button class="tbtn" onclick="toggleTheme()" id="tt">Dark Mode</button>
+</header>
+<main>
+
+<div id="s-land" class="screen active">
+  <div class="landing-intro">
+    <h2>Official Practice Exam</h2>
+    <p>48 questions from the practice exam, exactly as they will appear.</p>
+  </div>
+  <div class="info-box">
+    <h3>Exam Format</h3>
+    <ul>
+      <li>6 modules, 8 questions each = 48 questions total</li>
+      <li>All questions weigh equally (1 point each)</li>
+      <li>Grade formula: correct &gt; 15 &rarr; 10 - (48 - correct) &times; 0.27</li>
+      <li>correct &lt; 16 &rarr; grade = 1</li>
+    </ul>
+  </div>
+  <div class="mode-row">
+    <button class="btn btn-p" onclick="start('practice')">Practice Mode (with feedback)</button>
+    <button class="btn btn-s" onclick="start('exam')">Exam Simulation (timed, no feedback)</button>
+  </div>
+</div>
+
+<div id="s-quiz" class="screen">
+  <div class="qh"><span class="qprog" id="qp"></span><span class="qmod" id="qm"></span><span class="qscore" id="qs"></span></div>
+  <div class="pbar"><div class="pfill" id="qpb"></div></div>
+  <div class="qcard"><p class="qtxt" id="qq"></p><div class="tip" id="qtip"></div><div class="opts" id="qo"></div><div class="fb" id="qfb"></div></div>
+  <div class="qnav"><button class="btn btn-p" id="qnx" onclick="nxt()" style="display:none">Next Question</button></div>
+</div>
+
+<div id="s-exam" class="screen">
+  <div class="qh"><span class="qprog" id="ep"></span><span class="timer" id="et">90:00</span><span class="qmod" id="em"></span></div>
+  <div class="pbar"><div class="pfill" id="epb"></div></div>
+  <div class="qcard"><p class="qtxt" id="eq"></p><div class="opts" id="eo"></div></div>
+  <div class="enav"><div class="earr"><button class="btn btn-s btn-sm" onclick="ePrev()">Previous</button><button class="btn btn-s btn-sm" onclick="eNext()">Next</button></div><button class="btn btn-p btn-sm" onclick="submit()">Submit Exam</button></div>
+  <div class="qnav-grid" id="enav"></div>
+</div>
+
+<div id="s-res" class="screen">
+  <div class="rh">
+    <h2>Results</h2>
+    <div class="sc" id="sc"><span class="sb" id="sb"></span><span class="sd" id="sdd"></span></div>
+    <div class="gd" id="gd"></div>
+  </div>
+  <div class="mbr" id="mbr"></div>
+  <div class="racts">
+    <button class="btn btn-p" onclick="rev('all')">Review All</button>
+    <button class="btn btn-s" onclick="rev('wrong')">Review Wrong Only</button>
+    <button class="btn btn-s" onclick="home()">Back to Home</button>
+  </div>
+</div>
+
+<div id="s-rev" class="screen">
+  <div class="rvh"><span class="qprog" id="rp"></span><div class="rvf" id="rf"></div></div>
+  <div id="rc"></div>
+  <div class="rvnav"><button class="btn btn-s btn-sm" onclick="rPrev()">Previous</button><button class="btn btn-s btn-sm" onclick="goRes()">Back to Results</button><button class="btn btn-s btn-sm" onclick="rNext()">Next</button></div>
+</div>
+
+</main>
+<footer>ITEC - Engineering for Society | TU Eindhoven | Official Practice Exam</footer>
+
+<script>
+const MODULES = [
+  {id:"ra",name:"Risk Analysis",color:"#e74c3c"},
+  {id:"lca",name:"Life Cycle Analysis",color:"#2ecc71"},
+  {id:"st",name:"Systems Thinking",color:"#3498db"},
+  {id:"scba",name:"Social Cost-Benefit Analysis",color:"#9b59b6"},
+  {id:"dfv",name:"Design for Values",color:"#f39c12"},
+  {id:"ts",name:"Tech Strategies",color:"#1abc9c"}
+];
+
+const Q = [
+  // ===== RISK ANALYSIS (8) =====
+  {id:"ra1",mod:0,q:"Given the fault tree where the top event connects via an OR gate to: (1) an AND gate with inputs A and B, (2) basic event F, and (3) an AND gate with G and a sub-AND gate of H and I — which of the following is NOT a minimal cut set?",
+    o:{a:"{A, B}",b:"{G, H, I}",c:"{H, I}",d:"{F}"},c:"c",
+    tip:"A minimal cut set must be sufficient on its own to cause the top event.",
+    ex:{a:"WRONG. {A,B} IS a minimal cut set — both feed into an AND gate whose output goes through the OR gate to the top event.",b:"WRONG. {G,H,I} IS a minimal cut set — G and the AND of H,I both feed into an AND gate. All three needed together cause the top event.",c:"CORRECT. {H,I} is NOT a minimal cut set. H and I feed into a sub-AND gate, but that output still needs G through another AND gate. Without G, H and I alone cannot cause the top event. The actual MCS is {G,H,I}.",d:"WRONG. {F} IS a minimal cut set — F connects directly through the OR gate to the top event, so F alone causes system failure."}},
+  {id:"ra2",mod:0,q:"A rare disease emerges that has never been seen before and spreads unpredictably. Scientists have no data on its infection rate. What is this an example of?",
+    o:{a:"A hazard",b:"A risk",c:"A risk type",d:"An uncertainty"},c:"d",
+    tip:"Risk requires quantifiable probability AND magnitude. What if neither is available?",
+    ex:{a:"WRONG. A hazard is a source of potential harm. The question asks about the situation of having no data — that's about quantifiability, not the source.",b:"WRONG. Risk requires quantifiable probability and severity. With no data at all, it cannot be quantified as a risk.",c:"WRONG. A risk type is the form of harm (health, financial, environmental). The question is about the inability to quantify.",d:"CORRECT. Uncertainty means probability and/or magnitude cannot be quantified. Since scientists have no data on infection rate, this is uncertainty, not risk."}},
+  {id:"ra3",mod:0,q:"In a risk matrix, what two axes are typically used?",
+    o:{a:"Frequency and likelihood",b:"Location and probability",c:"Probability and severity",d:"Risk and time"},c:"c",
+    tip:"Think about the two components of risk: Risk = Probability × Severity.",
+    ex:{a:"WRONG. Frequency and likelihood are essentially the same concept. A risk matrix needs two different dimensions.",b:"WRONG. Location is used in individual risk contours, not in a risk matrix.",c:"CORRECT. Probability (likelihood/occurrence) on one axis, Severity (consequence/harm) on the other. These are the two components of risk.",d:"WRONG. Time is not a standard axis. Risk matrices compare probability against severity."}},
+  {id:"ra4",mod:0,q:"Who are risk beneficiaries according to the course?",
+    o:{a:"People responsible for managing the risk",b:"People who analyze risks",c:"People who are harmed by the risk",d:"People who profit from the risk being taken"},c:"d",
+    tip:"Bearers are exposed, owners manage, analysts study — who benefits?",
+    ex:{a:"WRONG. Those are risk owners/decision-makers.",b:"WRONG. Those are risk analysts.",c:"WRONG. Those are risk bearers (risk-exposed).",d:"CORRECT. Risk beneficiaries profit from the risk being taken. E.g., a company benefits financially from running a chemical plant while nearby residents bear the risk."}},
+  {id:"ra5",mod:0,q:"Which method is typically used to identify failure modes in components?",
+    o:{a:"HAZOP",b:"Fault-tree analysis",c:"FMEA",d:"FN curve plotting"},c:"c",
+    tip:"FMEA = components. HAZOP = process nodes. FTA = quantitative top-event probability.",
+    ex:{a:"WRONG. HAZOP reviews nodes (process steps) using guidewords, not individual components.",b:"WRONG. FTA models how known failures combine to cause a top event. It doesn't identify failure modes — it assumes they are known.",c:"CORRECT. FMEA (Failure Mode and Effects Analysis) systematically reviews every component to identify potential failure modes, causes, effects, and controls.",d:"WRONG. FN curves display and assess group/societal risk. They don't identify failure modes."}},
+  {id:"ra6",mod:0,q:"In risk analysis, harm is understood as:",
+    o:{a:"Injuries or damages that are directly related to personal safety incidents",b:"Negative outcomes valued by stakeholders",c:"Financial losses, such as reduced revenue or increased operational costs",d:"Health-related consequences like illness, impairment, or death"},c:"b",
+    tip:"The course uses a broad definition encompassing all types of negative outcomes.",
+    ex:{a:"WRONG. Too narrow — harm includes environmental, financial, and other negative outcomes beyond safety incidents.",b:"CORRECT. Harm is broadly defined as negative outcomes valued by stakeholders — encompassing health, financial, environmental, and all other forms of negative consequence.",c:"WRONG. Financial losses are one type of harm, but the definition is much broader.",d:"WRONG. Health consequences are one type of harm, but the definition encompasses all negative outcomes."}},
+  {id:"ra7",mod:0,q:"In an FMEA, 'Occurrence' typically refers to:",
+    o:{a:"The harm severity",b:"The probability of a failure mode",c:"The chance of detection",d:"The success of a safety system"},c:"b",
+    tip:"FMEA has three ratings: Severity (SEV), Occurrence (OCC), Detection (DET).",
+    ex:{a:"WRONG. That's the Severity (SEV) rating.",b:"CORRECT. Occurrence (OCC) rates the probability/frequency of a failure mode occurring.",c:"WRONG. That's the Detection (DET) rating.",d:"WRONG. Not one of the three FMEA ratings."}},
+  {id:"ra8",mod:0,q:"In an FN curve, the plotted frequency F is:",
+    o:{a:"The annual frequency of exactly N casualties",b:"The cumulative frequency of events with at least N casualties",c:"The conditional frequency given that an accident already occurred",d:"The reciprocal of expected casualties per year"},c:"b",
+    tip:"FN curves use cumulative frequency — each point includes all events with N or more casualties.",
+    ex:{a:"WRONG. F is cumulative (at least N), not the frequency of exactly N casualties.",b:"CORRECT. F is the cumulative frequency of events with at least N casualties. That's why the curve is monotonically decreasing.",c:"WRONG. F is an absolute cumulative frequency, not conditional on an accident having occurred.",d:"WRONG. F is not a reciprocal. It is the probability per year of events with at least N casualties."}},
+
+  // ===== LIFE CYCLE ANALYSIS (8) =====
+  {id:"lca1",mod:1,q:"A company conducts a quick scan of a product's impact using average data to identify major hotspots. What type of LCA is this?",
+    o:{a:"Attributional LCA",b:"Consequential LCA",c:"Full LCA",d:"Screening LCA"},c:"d",
+    tip:"Quick scan + average data + hotspots = which type?",
+    ex:{a:"WRONG. Attributional LCA is a methodological approach describing current flows, not a depth level.",b:"WRONG. Consequential LCA models how flows change due to decisions — also a methodology, not a depth level.",c:"WRONG. A full LCA is thorough and detailed with extensive data, not a quick scan.",d:"CORRECT. A screening LCA is a quick-scan using average/generic data to identify major hotspots and prioritize further study."}},
+  {id:"lca2",mod:1,q:"Why is defining a functional unit important in LCA?",
+    o:{a:"It allows valid comparison between alternatives",b:"It describes the product's weight",c:"It ensures energy efficiency",d:"It limits the study's cost"},c:"a",
+    tip:"The functional unit defines what function is delivered — enabling fair comparison.",
+    ex:{a:"CORRECT. The functional unit specifies the function delivered, enabling valid comparison between product alternatives.",b:"WRONG. Weight is a physical property, not a functional unit.",c:"WRONG. Energy efficiency may be relevant but is not why functional units are defined.",d:"WRONG. The functional unit defines comparability, not study budget."}},
+  {id:"lca3",mod:1,q:"What do the boxes and arrows represent in an MFA flow chart?",
+    o:{a:"Energy and waste",b:"Processes and flows",c:"Resources and emissions",d:"Stocks and time"},c:"b",
+    tip:"MFA = Material Flow Analysis. Boxes = where things happen. Arrows = movement.",
+    ex:{a:"WRONG. MFA tracks materials through processes, not specifically energy and waste.",b:"CORRECT. Boxes = processes (where mass is transformed/stored/distributed). Arrows = flows (material transport, measured as mass/time).",c:"WRONG. Resources and emissions may appear in MFA, but boxes specifically represent processes.",d:"WRONG. Stocks are accumulated quantities. Boxes represent processes, not stocks."}},
+  {id:"lca4",mod:1,q:"What part of the product's life cycle does 'cradle-to-grave' analysis consist of?",
+    o:{a:"End-of-life disposal is replaced by an upgrade, reuse, or recycling process",b:"From mining the primary materials to the manufacturing of the desired product",c:"From raw material extraction to disposal",d:"Transport and marketing"},c:"c",
+    tip:"Cradle = birth (extraction). Grave = death (disposal).",
+    ex:{a:"WRONG. That describes cradle-to-cradle, where the grave is replaced by a new cradle.",b:"WRONG. That describes cradle-to-gate (extraction to factory gate).",c:"CORRECT. Cradle-to-grave covers the full life cycle: raw material extraction through manufacturing, use, and disposal.",d:"WRONG. Transport and marketing are only parts of distribution — not the full scope."}},
+  {id:"lca5",mod:1,q:"Which of the following is an example of a dissipative flow?",
+    o:{a:"Aluminum in a soda can",b:"Steel beam in a building",c:"Water stored in tanks",d:"Fertilizer sprayed on crops"},c:"d",
+    tip:"Dissipative = dispersed into the environment during use, cannot be recovered.",
+    ex:{a:"WRONG. Aluminum in a can is concentrated use — can be collected and recycled.",b:"WRONG. A steel beam is concentrated — stays in the structure, can be recovered.",c:"WRONG. Stored water is concentrated — contained and measurable.",d:"CORRECT. Fertilizer disperses into soil and groundwater after application — a dissipative flow that cannot be recovered."}},
+  {id:"lca6",mod:1,q:"Which diagram type emphasizes quantities of flows with arrow widths?",
+    o:{a:"Sankey diagram",b:"Flow chart",c:"Causal loop diagram",d:"Gantt chart"},c:"a",
+    tip:"Which diagram makes flow sizes visually proportional?",
+    ex:{a:"CORRECT. Sankey diagrams use arrow widths proportional to flow size, making dominant flows immediately visible.",b:"WRONG. Flow charts show process sequences with uniform arrows.",c:"WRONG. Causal loop diagrams show feedback with +/- polarity — qualitative, not quantitative.",d:"WRONG. Gantt charts show project scheduling, not material flows."}},
+  {id:"lca7",mod:1,q:"Which tool tracks the quality of data in LCA studies?",
+    o:{a:"Balance equation",b:"SWOT analysis",c:"Pedigree matrix",d:"Scenario matrix"},c:"c",
+    tip:"It scores data on 5 dimensions from 1 (best) to 5 (worst).",
+    ex:{a:"WRONG. The balance equation checks mass conservation, not data quality.",b:"WRONG. SWOT is a strategic planning tool, not an LCA tool.",c:"CORRECT. The pedigree matrix tracks data quality across 5 dimensions: reliability, completeness, temporal/geographical/technological correlation.",d:"WRONG. Scenario matrices explore future possibilities, not data quality."}},
+  {id:"lca8",mod:1,q:"Which definition is most commonly associated with sustainable development?",
+    o:{a:"Kyoto Protocol",b:"Paris Agreement",c:"Rio Declaration",d:"Brundtland Report"},c:"d",
+    tip:"Which 1987 document first defined sustainable development?",
+    ex:{a:"WRONG. Kyoto Protocol (1997) is about GHG emission reduction.",b:"WRONG. Paris Agreement (2015) set climate targets.",c:"WRONG. Rio Declaration (1992) established principles but didn't originate the definition.",d:"CORRECT. The Brundtland Report (1987) defined sustainable development as 'meeting the needs of the present without compromising future generations.'"}},
+
+  // ===== SYSTEMS THINKING (8) =====
+  {id:"st1",mod:2,q:"What is the main difference between analysis and synthesis?",
+    o:{a:"Analysis does not lead to conclusions, synthesis does",b:"Analysis focuses on people, synthesis focuses on machines",c:"Analysis isolates parts; synthesis considers the whole system and interactions",d:"Analysis is used in design; synthesis is used in testing"},c:"c",
+    tip:"Analysis = reductionism (break down). Synthesis = holism (understand the whole).",
+    ex:{a:"WRONG. Both lead to conclusions — the difference is the approach.",b:"WRONG. Neither is inherently about people or machines.",c:"CORRECT. Analysis (reductionism) breaks systems into parts and studies them in isolation. Synthesis (holism) considers the whole and how parts interact.",d:"WRONG. Both can be used in design and testing."}},
+  {id:"st2",mod:2,q:"Which of the following is a good indicator for assessing depletion in a stock-flow system?",
+    o:{a:"Emission-absorption ratio",b:"Harvest-regeneration ratio",c:"Turnover time",d:"Turnover-time ratio"},c:"b",
+    tip:"For resource depletion: compare extraction to replenishment.",
+    ex:{a:"WRONG. Emission-absorption ratio measures pollution sustainability, not resource depletion.",b:"CORRECT. Harvest-regeneration ratio compares harvest to natural regeneration. If > 1.0, the resource is depleting.",c:"WRONG. Turnover time measures replacement speed but doesn't directly assess depletion.",d:"WRONG. Not a standard indicator from the course."}},
+  {id:"st3",mod:2,q:"What is a key characteristic of a negative feedback loop?",
+    o:{a:"It increases instability",b:"It is often faster than positive feedback",c:"It leads to exponential growth",d:"It keeps things the same"},c:"d",
+    tip:"Negative = balancing = stabilizing. Positive = reinforcing = amplifying.",
+    ex:{a:"WRONG. Instability comes from reinforcing (positive) loops.",b:"WRONG. Speed is not the distinguishing characteristic.",c:"WRONG. Exponential growth comes from reinforcing loops.",d:"CORRECT. A negative (balancing) feedback loop opposes change, keeping things stable. Example: body temperature regulation."}},
+  {id:"st4",mod:2,q:"What does the 'Rule of 70' in exponential growth imply?",
+    o:{a:"70% of systems will double every decade",b:"After 70 months, all growth stops",c:"Divide 70 by the annual growth rate to estimate doubling time",d:"Growth can only be linear up to 70%"},c:"c",
+    tip:"Doubling time = 70 / growth rate (%).",
+    ex:{a:"WRONG. The rule is about calculating doubling time, not about percentages of systems.",b:"WRONG. Growth doesn't stop — the 70 is a divisor, not a time limit.",c:"CORRECT. Doubling time = 70 / growth rate (%). 2% growth = doubles every 35 years. 10% = every 7 years.",d:"WRONG. There's no 70% ceiling on growth. It's a calculation shortcut."}},
+  {id:"st5",mod:2,q:"Which of the following best describes a stock in systems thinking?",
+    o:{a:"A rule that changes the behavior of a system",b:"A flow of materials or energy",c:"An accumulation of a quantity that can increase or decrease over time",d:"An input or output over time that increases or decreases flows"},c:"c",
+    tip:"Stocks persist if time stops. Flows vanish.",
+    ex:{a:"WRONG. A rule is part of system structure, not a stock.",b:"WRONG. That describes a flow, not a stock.",c:"CORRECT. A stock is an accumulation — a store of material or information built up over time. Examples: water in a bathtub, money in a bank, population.",d:"WRONG. That describes a flow — an input/output per time unit that changes a stock."}},
+  {id:"st6",mod:2,q:"In systems thinking, feedback delays can lead to:",
+    o:{a:"Making systems easier to control",b:"Uncovering the deeper structures of the real system",c:"Obscuring the link between cause and effect",d:"Eliminating reinforcing loops"},c:"c",
+    tip:"When cause and effect are separated by time, what happens to understanding?",
+    ex:{a:"WRONG. Delays make systems harder to control.",b:"WRONG. Delays hide structures rather than revealing them.",c:"CORRECT. Delays obscure cause-effect links. Example: sun exposure in youth causing skin damage decades later.",d:"WRONG. Delays don't eliminate loops — they make them harder to detect."}},
+  {id:"st7",mod:2,q:"Which assumption belongs to the classical (realist) paradigm, not systems thinking?",
+    o:{a:"Equivalence between cause and effect",b:"Phase transitions in processes",c:"Self-interaction within systems",d:"Constructivist view of knowledge"},c:"a",
+    tip:"Classical: equivalence, continuity, mechanistic, elementaristic, realist.",
+    ex:{a:"CORRECT. Equivalence (cause proportionally equals effect) is a classical assumption. Systems thinking replaces it with bifurcations — tipping points where small causes produce disproportionate effects.",b:"WRONG. Phase transitions are a systems thinking concept (counter to the continuity assumption).",c:"WRONG. Self-interaction is a systems thinking concept (counter to the mechanistic assumption).",d:"WRONG. Constructivism is a systems thinking concept (counter to the realist assumption)."}},
+  {id:"st8",mod:2,q:"In system paradigms, analysis is linked to:",
+    o:{a:"Holism and synthesis",b:"Reductionism and breaking systems into parts",c:"Non-linear causation",d:"Understanding entities through their relations within a whole"},c:"b",
+    tip:"Analysis = take apart. Synthesis = put together.",
+    ex:{a:"WRONG. Holism and synthesis are the opposite of analysis.",b:"CORRECT. Analysis is linked to reductionism — breaking systems into parts and studying them in isolation.",c:"WRONG. Non-linear causation is a systems thinking concept, not analysis.",d:"WRONG. That describes synthesis/holism."}},
+
+  // ===== SCBA (8) =====
+  {id:"scba1",mod:3,q:"Sensitivity analysis in SCBA is used to:",
+    o:{a:"Eliminate uncertainty",b:"Test how results change under different assumptions",c:"Guarantee positive NPVs",d:"Increase project benefits artificially"},c:"b",
+    tip:"Sensitivity analysis reveals robustness, not certainty.",
+    ex:{a:"WRONG. Cannot eliminate uncertainty — only shows how much results depend on assumptions.",b:"CORRECT. Tests how results change when key inputs are varied. Reveals whether conclusions are robust.",c:"WRONG. It's diagnostic, not a guarantee tool.",d:"WRONG. It doesn't inflate benefits — it transparently examines different scenarios."}},
+  {id:"scba2",mod:3,q:"Which is a caveat about using Kaldor-Hicks in SCBA?",
+    o:{a:"The automatic compensation in public projects",b:"Removing the need to study distributional effects and stakeholder impacts",c:"Compensation is rarely implemented",d:"The forbidding of non-market effects"},c:"c",
+    tip:"Kaldor-Hicks says beneficiaries COULD compensate losers. But do they?",
+    ex:{a:"WRONG. Compensation is NOT automatic — that's precisely the caveat.",b:"WRONG. The opposite — distributional effects MUST still be studied.",c:"CORRECT. Compensation is rarely implemented in practice. Losers (e.g., residents near airports) are seldom actually compensated despite theoretical feasibility.",d:"WRONG. SCBA includes non-market effects via WTP and other methods."}},
+  {id:"scba3",mod:3,q:"In Excel, how is Year 0 treated in NPV()?",
+    o:{a:"Include it inside the NPV() range",b:"Add/subtract it separately",c:"Ignore it; it is implicitly discounted",d:"Multiply it by (1+r) before entry"},c:"b",
+    tip:"Excel's NPV() assumes cash flows start in period 1.",
+    ex:{a:"WRONG. Including Year 0 in the range makes Excel discount it as period 1, which is incorrect.",b:"CORRECT. Year 0 must be added separately: =NPV(rate, Year1:YearN) + Year0. The initial investment isn't discounted.",c:"WRONG. Excel does not implicitly handle Year 0 — you must add it manually.",d:"WRONG. Multiplying by (1+r) would inflate it. Year 0 should be at face value."}},
+  {id:"scba4",mod:3,q:"A limitation of the IRR (Internal Rate of Return) in SCBA is that it...",
+    o:{a:"Often equals the NPV numerically",b:"Does not consider the initial costs of a project",c:"Does not account for the scale of a project",d:"Cannot effectively indicate the maximum costs of capital a project can bear while still breaking even"},c:"c",
+    tip:"IRR is a percentage. What does a percentage miss?",
+    ex:{a:"WRONG. IRR (%) and NPV (monetary value) are different metrics.",b:"WRONG. IRR does include initial costs — it's the rate making NPV=0.",c:"CORRECT. A small project with 20% IRR may have lower total value than a large project with 15% IRR. IRR ignores the absolute size of net benefits.",d:"WRONG. IRR actually can indicate the max cost of capital — that's its definition."}},
+  {id:"scba5",mod:3,q:"What is the main limitation of NPV?",
+    o:{a:"It is sensitive to the discount rate",b:"It is a percentage-based metric",c:"It ignores the time value of money",d:"It cannot be calculated in Excel"},c:"a",
+    tip:"Change the discount rate by 2% and the decision may flip entirely.",
+    ex:{a:"CORRECT. NPV is very sensitive to the discount rate. Same project: +53 at 6% but -2 at 8%.",b:"WRONG. NPV is an absolute monetary value, not a percentage. IRR is percentage-based.",c:"WRONG. NPV explicitly accounts for time value through discounting.",d:"WRONG. Excel has the =NPV() function."}},
+  {id:"scba6",mod:3,q:"If a bus fare drops from \u20ac3.00 to \u20ac2.50, and ridership increases from 8,000 to 10,000, what is the total gain?",
+    o:{a:"\u20ac4,500",b:"\u20ac5,000",c:"\u20ac8,000",d:"\u20ac9,000"},c:"a",
+    tip:"Existing users: full saving. New users: Rule of Half (average benefit = half the drop).",
+    ex:{a:"CORRECT. Existing: (3.00-2.50)\u00d78,000=4,000. New (Rule of Half): \u00bd\u00d7(3.00-2.50)\u00d7(10,000-8,000)=500. Total=4,500.",b:"WRONG. 5,000=0.50\u00d710,000 applies full saving to ALL users including new ones, ignoring the Rule of Half.",c:"WRONG. No correct calculation yields 8,000.",d:"WRONG. No correct calculation yields 9,000."}},
+  {id:"scba7",mod:3,q:"The introduction of ride-sharing services in a city impacts public transportation usage in the following way:",
+    o:{a:"As an indirect effect, it reduces the demand for public transportation",b:"As a direct effect, it increases the profitability of public transportation",c:"As an external effect, it decreases road congestion",d:"As a non-price mediated effect, it does not affect public transportation usage"},c:"a",
+    tip:"Direct = primary market. Indirect = secondary/related markets.",
+    ex:{a:"CORRECT. The effect on public transport is indirect — it occurs in a related market as a consequence of ride-sharing adoption in the primary market.",b:"WRONG. Ride-sharing reduces public transport demand, decreasing profitability.",c:"WRONG. Ride-sharing typically increases congestion. Also, congestion is a different market effect.",d:"WRONG. Ride-sharing clearly affects public transport demand."}},
+  {id:"scba8",mod:3,q:"Which of the following is an example of an external cost in SCBA?",
+    o:{a:"Air pollution from increased traffic",b:"Higher construction expenses",c:"Wages of construction workers",d:"Maintenance contracts for operators"},c:"a",
+    tip:"External = affects third parties NOT in the transaction, NOT reflected in market prices.",
+    ex:{a:"CORRECT. Air pollution affects everyone's health regardless of whether they use the road — an unpriced externality.",b:"WRONG. Construction expenses are direct internal costs.",c:"WRONG. Wages are internal market transactions.",d:"WRONG. Maintenance contracts are internal operating costs."}},
+
+  // ===== DESIGN FOR VALUES (8) =====
+  {id:"dfv1",mod:4,q:"The vacuum cleaner was designed to make life easier (less time on household tasks), however it did not result in less domestic work. Spending more time on household tasks is:",
+    o:{a:"An embedded value",b:"An intended value",c:"An intrinsic value",d:"A realized value"},c:"d",
+    tip:"Intended = what designers wanted. Embedded = what the design delivers. Realized = what actually happens.",
+    ex:{a:"WRONG. Embedded value is what the technology delivers when used according to its plan.",b:"WRONG. The intended value was reducing domestic work — that's what designers wanted.",c:"WRONG. An intrinsic value is valuable in itself (e.g., human dignity). Not relevant here.",d:"CORRECT. Realized value is what actually happens in real use. Cleanliness standards rose, so people spent MORE time cleaning — the realized outcome differs from the intention."}},
+  {id:"dfv2",mod:4,q:"In Value Sensitive Design (VSD), which type of investigation is aimed at making tradeoffs between the various values?",
+    o:{a:"Conceptual investigation",b:"Empirical investigation",c:"Normative investigation",d:"Technical investigation"},c:"a",
+    tip:"Empirical = people. Conceptual = values/tradeoffs. Technical = designs.",
+    ex:{a:"CORRECT. Conceptual investigations clarify values at stake and make tradeoffs between them.",b:"WRONG. Empirical investigations understand stakeholder contexts and experiences.",c:"WRONG. While 'normative' involves value judgments, the course framework names this as conceptual investigation.",d:"WRONG. Technical investigations analyze how designs support values."}},
+  {id:"dfv3",mod:4,q:"Which of the following is not typically a direct stakeholder in a design project?",
+    o:{a:"The engineers building the system",b:"The future generations impacted by the technology",c:"The regulators who set safety standards",d:"The users applying the technology"},c:"b",
+    tip:"Direct = use/interact with technology or have formal roles. Indirect = affected indirectly.",
+    ex:{a:"WRONG. Engineers ARE direct stakeholders — they create the technology.",b:"CORRECT. Future generations do not directly use or interact with current technology. They are indirect stakeholders.",c:"WRONG. Regulators ARE direct stakeholders — formal role in oversight.",d:"WRONG. Users ARE direct stakeholders — they directly use the technology."}},
+  {id:"dfv4",mod:4,q:"Which three layers does the value hierarchy consist of?",
+    o:{a:"Values, norms, articles",b:"Values, norms, design requirements",c:"Values, design requirements, articles",d:"Values, codes of conduct, norms"},c:"b",
+    tip:"Abstract (top) to concrete (bottom): Values → Norms → Design Requirements.",
+    ex:{a:"WRONG. 'Articles' is not a layer in the value hierarchy.",b:"CORRECT. Values (top, e.g., animal welfare), Norms (middle, e.g., enough living space), Design Requirements (bottom, e.g., 450 cm\u00b2 per hen).",c:"WRONG. 'Articles' doesn't belong. The middle layer (norms) is missing.",d:"WRONG. 'Codes of conduct' are not part of this hierarchy."}},
+  {id:"dfv5",mod:4,q:"Why is value incommensurability a challenge for cost-benefit analysis?",
+    o:{a:"Because not all values can be compared on a common scale",b:"Because it complicates contingent validation",c:"Because monetary units cannot be used in social contexts",d:"Because this analysis avoids direct trade-offs between the relevant values"},c:"a",
+    tip:"Incommensurable = cannot be measured on the same scale. CBA needs a common scale.",
+    ex:{a:"CORRECT. CBA requires converting everything to monetary units. Incommensurability means some values resist this (e.g., how much money is a friendship worth?).",b:"WRONG. The challenge is broader than contingent valuation methodology.",c:"WRONG. Monetary units CAN be used in social contexts — that's what SCBA does.",d:"WRONG. CBA does make direct trade-offs — incommensurability challenges this ability."}},
+  {id:"dfv6",mod:4,q:"What does technological mediation mean in the context of design?",
+    o:{a:"Technologies always remain neutral intermediaries between users and the world",b:"Technologies only influence economic outcomes, not human behavior",c:"Technologies ensure that realized values always match intended values",d:"Technologies shape how people perceive the world and how they act in it"},c:"d",
+    tip:"Mediation = actively shaping, NOT passively transmitting.",
+    ex:{a:"WRONG. This is exactly what technological mediation REJECTS — technologies are NOT neutral.",b:"WRONG. Technologies influence behavior, perception, moral decisions — far more than economics.",c:"WRONG. The vacuum cleaner example shows realized values often differ from intended ones.",d:"CORRECT. Technologies actively mediate perception and action. Examples: chainsaw forcing two-handed use, canteen nudging healthy choices."}},
+  {id:"dfv7",mod:4,q:"A principled argument for responsible innovation emphasizes:",
+    o:{a:"Democratic control",b:"Profit growth",c:"Efficiency gains",d:"Competitive advantage"},c:"a",
+    tip:"The principled argument is about democratic rights, not economic benefits.",
+    ex:{a:"CORRECT. Since innovations profoundly affect society, people should have democratic control over their shaping.",b:"WRONG. Profit is an economic goal, not a principled moral argument.",c:"WRONG. Efficiency is an instrumental benefit, not a principled argument about democratic legitimacy.",d:"WRONG. Competitive advantage is a business concept."}},
+  {id:"dfv8",mod:4,q:"Responsiveness in innovation means:",
+    o:{a:"Anticipating the possible consequences of innovations",b:"Adapting to societal needs and new insights",c:"Involving all relevant stakeholders",d:"Reflection on the values, goals, and needs of the stakeholders"},c:"b",
+    tip:"The four criteria: Anticipation, Inclusiveness, Reflexivity, Responsiveness. Each is distinct.",
+    ex:{a:"WRONG. That's Anticipation.",b:"CORRECT. Responsiveness means adapting to societal needs and new insights that arise during development.",c:"WRONG. That's Inclusiveness.",d:"WRONG. That's Reflexivity."}},
+
+  // ===== TECH STRATEGIES (8) =====
+  {id:"ts1",mod:5,q:"Which of the following is not a condition of patentability?",
+    o:{a:"Disclosure",b:"Industrial applicability",c:"Novelty",d:"Published articles"},c:"d",
+    tip:"5 conditions: novelty, inventive step, industrial applicability, subject matter, disclosure.",
+    ex:{a:"WRONG. Disclosure IS a condition — invention must be described clearly enough to reproduce.",b:"WRONG. Industrial applicability IS a condition — must be practical.",c:"WRONG. Novelty IS a condition — must not be anticipated by prior art.",d:"CORRECT. Published articles are NOT a condition. They create prior art that could INVALIDATE novelty."}},
+  {id:"ts2",mod:5,q:"Copyright protection covers:",
+    o:{a:"Ideas",b:"Industrial processes",c:"Motion pictures",d:"Product names"},c:"c",
+    tip:"Copyright protects EXPRESSIONS of ideas, not ideas themselves.",
+    ex:{a:"WRONG. Copyright does NOT protect ideas — only the expression of ideas.",b:"WRONG. Industrial processes are protected by patents.",c:"CORRECT. Motion pictures are covered by copyright (creative expression).",d:"WRONG. Product names are protected by trademarks."}},
+  {id:"ts3",mod:5,q:"A 'patent troll' is typically defined as:",
+    o:{a:"An entity claiming an idea of another entity",b:"An entity enforcing patents without using the invention",c:"An entity pretending falsely to have a patent",d:"An entity trying to declare patents of other entities invalid"},c:"b",
+    tip:"Trolls 'hide under bridges' waiting for companies to produce, then demand licensing fees.",
+    ex:{a:"WRONG. That's patent theft/fraud, not trolling.",b:"CORRECT. Trolls acquire and enforce patents without ever using the invention. They profit purely from licensing fees and lawsuit settlements.",c:"WRONG. False patent claims would be fraud.",d:"WRONG. Invalidating others' patents is a defensive legal strategy, not trolling."}},
+  {id:"ts4",mod:5,q:"Which 'kind code' indicates a published European patent application?",
+    o:{a:"A",b:"E",c:"I",d:"B"},c:"a",
+    tip:"A = Application. B = granted (B for 'Bestowed').",
+    ex:{a:"CORRECT. Kind code A indicates a published patent application (e.g., EP2136473 A2).",b:"WRONG. E is not a standard kind code for European patents.",c:"WRONG. I is not a standard kind code.",d:"WRONG. Kind code B indicates a GRANTED patent, not an application."}},
+  {id:"ts5",mod:5,q:"What is a de-facto standard?",
+    o:{a:"A market-adopted practice not formalized through standardization",b:"A regional regulation for product development",c:"A standard agreed upon but without consensus in SSOs",d:"A standard that must still be adopted by law"},c:"a",
+    tip:"De facto = 'in fact' (by practice). De jure = 'by law.'",
+    ex:{a:"CORRECT. A de-facto standard emerges from market adoption, not formal standardization. Examples: QWERTY, PDF (before ISO).",b:"WRONG. Regional regulations are de jure (legal), not de facto.",c:"WRONG. Standards without SSO consensus are not de-facto standards.",d:"WRONG. De-facto standards exist by practice regardless of law."}},
+  {id:"ts6",mod:5,q:"What specific risks threaten trade-secret protection?",
+    o:{a:"Patent trolls and prior-art searches",b:"Supply-chain delays and standards battles",c:"Independent discovery and reverse engineering",d:"Copyright strikes and brand dilution"},c:"c",
+    tip:"Trade secrets have no legal exclusivity against someone who figures it out independently.",
+    ex:{a:"WRONG. Patent trolls and prior art are relevant to patents, not trade secrets.",b:"WRONG. Supply-chain/standards issues are business risks, not trade-secret-specific.",c:"CORRECT. Two specific risks: (1) someone invents it independently (legal), (2) someone reverse-engineers your product (legal). Unlike patents, no protection against either.",d:"WRONG. Copyright and brand dilution relate to different IP types."}},
+  {id:"ts7",mod:5,q:"In the patenting timeline, when does the legal right actually arise?",
+    o:{a:"On the filing date, because priority and novelty are fixed then",b:"At 18 months, when the application is first published",c:"When the examiner issues a positive search opinion",d:"When the grant is published following the decision to grant"},c:"a",
+    tip:"The filing date is the critical date that fixes your legal position.",
+    ex:{a:"CORRECT. The filing date establishes priority (who filed first) and fixes the novelty assessment point. This is when the legal right is anchored.",b:"WRONG. At 18 months the application becomes public (Kind code A), but this is just disclosure — not the origin of the right.",c:"WRONG. A positive search opinion is encouraging but does not create the legal right.",d:"WRONG. The grant publication (Kind code B) makes the right enforceable, but the right itself traces back to the filing date."}},
+  {id:"ts8",mod:5,q:"Which of the following is not one of the six basic IP strategies discussed in the lecture?",
+    o:{a:"Preserving exclusivity",b:"Cross-licensing",c:"Creating intangible assets",d:"Patent pooling"},c:"d",
+    tip:"The six: preserve exclusivity, licensing out, cross-licensing, defensive patenting, intangible assets, blocking routes.",
+    ex:{a:"WRONG. Preserving exclusivity IS one of the six (e.g., Philips shaver).",b:"WRONG. Cross-licensing IS one of the six (e.g., Nokia-OPPO).",c:"WRONG. Creating intangible assets IS one of the six (startups attracting VC).",d:"CORRECT. Patent pooling is NOT one of the six basic strategies. It's a separate licensing arrangement."}}
+];
+
+/* ===== STATE ===== */
+const S={scr:'land',mode:null,qs:[],ci:0,ans:{},cc:0,t0:null,tl:90*60,tr:0,ti:null,rf:'all',rq:[],ri:0,th:localStorage.getItem('itec-pe-theme')||'light'};
+
+/* ===== UTILS ===== */
+function shuf(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function $(id){return document.getElementById(id)}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$('s-'+id).classList.add('active');S.scr=id;window.scrollTo(0,0)}
+
+/* ===== THEME ===== */
+function toggleTheme(){S.th=S.th==='light'?'dark':'light';document.documentElement.setAttribute('data-theme',S.th);localStorage.setItem('itec-pe-theme',S.th);$('tt').textContent=S.th==='light'?'Dark Mode':'Light Mode'}
+
+/* ===== HOME ===== */
+function home(){if(S.ti)clearInterval(S.ti);S.ti=null;show('land')}
+function goRes(){show('res')}
+
+/* ===== START ===== */
+function start(mode){
+  S.mode=mode;S.ans={};S.cc=0;S.ci=0;
+  S.qs=shuf([...Q]);
+  if(mode==='exam'){S.tr=S.tl;S.t0=Date.now();show('exam');startTimer();renderExam();renderNav()}
+  else{show('quiz');renderQ()}
+}
+
+/* ===== PRACTICE ===== */
+function renderQ(){
+  const q=S.qs[S.ci],m=MODULES[q.mod],t=S.qs.length,a=Object.keys(S.ans).length;
+  $('qp').textContent=`Question ${S.ci+1} of ${t}`;
+  $('qm').textContent=m.name;$('qm').style.background=m.color;
+  $('qs').textContent=`Score: ${S.cc}/${a}`;
+  $('qpb').style.width=((S.ci+1)/t*100)+'%';
+  $('qq').textContent=q.q;
+  $('qtip').innerHTML=`<b>Tip:</b> ${q.tip}`;
+  const od=$('qo');od.innerHTML='';
+  ['a','b','c','d'].forEach(l=>{
+    const b=document.createElement('button');b.className='opt';
+    b.innerHTML=`<span class="ol">${l.toUpperCase()}</span><span class="ot">${q.o[l]}</span>`;
+    b.onclick=()=>ansP(q,l);od.appendChild(b)});
+  $('qfb').className='fb';$('qfb').innerHTML='';$('qnx').style.display='none';
+}
+
+function ansP(q,sel){
+  if(S.ans[q.id])return;
+  const ok=sel===q.c;S.ans[q.id]={s:sel,ok};if(ok)S.cc++;
+  const a=Object.keys(S.ans).length;$('qs').textContent=`Score: ${S.cc}/${a}`;
+  document.querySelectorAll('#qo .opt').forEach((b,i)=>{
+    const l=['a','b','c','d'][i];b.classList.add('dis');b.onclick=null;
+    if(l===q.c)b.classList.add('ok');if(l===sel&&!ok)b.classList.add('bad')});
+  const fb=$('qfb');fb.className='fb show '+(ok?'fb-ok':'fb-err');
+  fb.innerHTML=`<div class="fbt">${ok?'Correct!':'Incorrect'}</div><div class="fbe">${q.ex[sel]}</div>${!ok?`<div class="fbe" style="margin-top:.5rem"><b>Correct (${q.c.toUpperCase()}):</b> ${q.ex[q.c]}</div>`:''}`;
+  $('qnx').style.display='inline-flex';$('qnx').textContent=S.ci<S.qs.length-1?'Next Question':'See Results';
+}
+
+function nxt(){S.ci++;if(S.ci>=S.qs.length)showRes();else renderQ()}
+
+/* ===== EXAM ===== */
+function renderExam(){
+  const q=S.qs[S.ci],m=MODULES[q.mod],t=S.qs.length;
+  $('ep').textContent=`Question ${S.ci+1} of ${t}`;
+  $('em').textContent=m.name;$('em').style.background=m.color;
+  $('epb').style.width=((S.ci+1)/t*100)+'%';
+  $('eq').textContent=q.q;
+  const od=$('eo');od.innerHTML='';const ex=S.ans[q.id];
+  ['a','b','c','d'].forEach(l=>{
+    const b=document.createElement('button');b.className='opt'+(ex&&ex.s===l?' sel':'');
+    b.innerHTML=`<span class="ol">${l.toUpperCase()}</span><span class="ot">${q.o[l]}</span>`;
+    b.onclick=()=>ansE(q,l);od.appendChild(b)});
+  renderNav();
+}
+function ansE(q,sel){
+  S.ans[q.id]={s:sel,ok:sel===q.c};
+  document.querySelectorAll('#eo .opt').forEach((b,i)=>{const l=['a','b','c','d'][i];b.className='opt'+(l===sel?' sel':'')});renderNav();
+}
+function ePrev(){if(S.ci>0){S.ci--;renderExam()}}
+function eNext(){if(S.ci<S.qs.length-1){S.ci++;renderExam()}}
+function eJump(i){S.ci=i;renderExam()}
+function renderNav(){
+  const n=$('enav');n.innerHTML='';
+  S.qs.forEach((q,i)=>{const d=document.createElement('div');d.className='nd';if(S.ans[q.id])d.classList.add('ans');if(i===S.ci)d.classList.add('cur');d.textContent=i+1;d.onclick=()=>eJump(i);n.appendChild(d)});
+}
+function startTimer(){
+  if(S.ti)clearInterval(S.ti);updTimer();
+  S.ti=setInterval(()=>{const e=Math.floor((Date.now()-S.t0)/1000);S.tr=Math.max(0,S.tl-e);updTimer();if(S.tr<=0){clearInterval(S.ti);submit()}},1000);
+}
+function updTimer(){const m=Math.floor(S.tr/60),s=S.tr%60;const el=$('et');el.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;el.classList.toggle('tw',S.tr<300)}
+function submit(){if(S.ti)clearInterval(S.ti);S.ti=null;S.cc=Object.values(S.ans).filter(a=>a.ok).length;showRes()}
+
+/* ===== RESULTS ===== */
+function showRes(){
+  S.cc=Object.values(S.ans).filter(a=>a.ok).length;
+  const t=S.qs.length,pct=t>0?Math.round(S.cc/t*100):0;
+  $('sb').textContent=pct+'%';$('sdd').textContent=`${S.cc} / ${t} correct`;
+  $('sc').style.borderColor=pct>=75?'var(--ok)':pct>=55?'var(--warn)':'var(--err)';
+  const g=S.cc<16?1:Math.round((10-(48-S.cc)*0.27)*10)/10;
+  const gd=$('gd');gd.textContent=`Grade: ${g.toFixed(1)}`;gd.className='gd '+(g>=5.5?'gd-ok':'gd-fail');gd.style.display='inline-block';
+  const mb=$('mbr');mb.innerHTML='<h3>Per Module</h3>';
+  const bm={};S.qs.forEach(q=>{const m=MODULES[q.mod];if(!bm[q.mod])bm[q.mod]={ok:0,t:0,n:m.name,col:m.color};bm[q.mod].t++;if(S.ans[q.id]&&S.ans[q.id].ok)bm[q.mod].ok++});
+  Object.values(bm).forEach(m=>{const p=m.t>0?Math.round(m.ok/m.t*100):0;mb.innerHTML+=`<div class="mrow"><span class="mlbl">${m.n}</span><div class="mtrk"><div class="mfil" style="width:${p}%;background:${m.col}">${p}%</div></div><span class="msc">${m.ok}/${m.t}</span></div>`});
+  show('res');
+}
+
+/* ===== REVIEW ===== */
+function rev(f){
+  S.rf=f;
+  if(f==='all')S.rq=[...S.qs];
+  else if(f==='wrong')S.rq=S.qs.filter(q=>S.ans[q.id]&&!S.ans[q.id].ok);
+  if(!S.rq.length){alert(f==='wrong'?'No wrong answers!':'No questions.');return}
+  S.ri=0;show('rev');renderRF();renderRQ();
+}
+function renderRF(){
+  const d=$('rf');d.innerHTML='';
+  [{k:'all',l:'All'},{k:'wrong',l:'Wrong Only'}].forEach(f=>{const b=document.createElement('button');b.className='btn btn-s btn-sm'+(S.rf===f.k?' act':'');b.textContent=f.l;b.onclick=()=>rev(f.k);d.appendChild(b)});
+}
+function renderRQ(){
+  const q=S.rq[S.ri],a=S.ans[q.id],m=MODULES[q.mod];
+  $('rp').textContent=`Review ${S.ri+1} of ${S.rq.length}`;
+  let h=`<div class="rvc"><span class="qmod" style="background:${m.color};display:inline-block;margin-bottom:.75rem">${m.name}</span><p class="qtxt">${q.q}</p><div class="tip"><b>Tip:</b> ${q.tip}</div>`;
+  ['a','b','c','d'].forEach(l=>{
+    let cls='ro',tag='';
+    if(l===q.c){cls+=' r-ok';if(a&&a.s===l)tag='<span class="tag tag-ok">Your Answer</span>'}
+    else if(a&&a.s===l){cls+=' r-bad';tag='<span class="tag tag-bad">Your Answer</span>'}
+    h+=`<div class="${cls}"><span class="rl">${l.toUpperCase()}</span><div class="rb"><div class="rt">${q.o[l]} ${tag}</div><div class="rex">${q.ex[l]}</div></div></div>`});
+  h+='</div>';$('rc').innerHTML=h;
+}
+function rPrev(){if(S.ri>0){S.ri--;renderRQ();window.scrollTo(0,0)}}
+function rNext(){if(S.ri<S.rq.length-1){S.ri++;renderRQ();window.scrollTo(0,0)}}
+
+/* ===== INIT ===== */
+document.documentElement.setAttribute('data-theme',S.th);
+$('tt').textContent=S.th==='light'?'Dark Mode':'Light Mode';
+</script>
+</body>
+</html>
