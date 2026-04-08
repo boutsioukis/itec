@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ITEC-EfS Exam Prep — TU/e</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f0f4f8;
+      --surface: #ffffff;
+      --border: #dde3ea;
+      --text: #0f172a;
+      --muted: #64748b;
+      --shadow: 0 1px 3px rgba(0,0,0,.08), 0 4px 16px rgba(0,0,0,.06);
+      --shadow-lg: 0 4px 12px rgba(0,0,0,.10), 0 8px 32px rgba(0,0,0,.08);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --correct: #16a34a;
+      --correct-bg: #f0fdf4;
+      --correct-border: #bbf7d0;
+      --incorrect: #dc2626;
+      --incorrect-bg: #fef2f2;
+      --incorrect-border: #fecaca;
+      --primary: #1e40af;
+      --primary-light: #eff6ff;
+      --transition: 150ms ease;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* ── Layout ── */
+    .container { max-width: 900px; margin: 0 auto; padding: 24px 16px; }
+    .screen { animation: fadeIn .2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    /* ── Typography ── */
+    h1 { font-size: 1.75rem; font-weight: 700; letter-spacing: -.02em; }
+    h2 { font-size: 1.25rem; font-weight: 600; }
+    h3 { font-size: 1rem; font-weight: 600; }
+    .muted { color: var(--muted); font-size: .875rem; }
+
+    /* ── Buttons ── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 18px; border-radius: var(--radius-sm);
+      font-size: .875rem; font-weight: 600; cursor: pointer;
+      border: none; transition: all var(--transition); text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn:disabled { opacity: .45; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: #1d3a9e; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(30,64,175,.3); }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1.5px solid var(--border); }
+    .btn-secondary:hover:not(:disabled) { border-color: #94a3b8; background: #f8fafc; }
+    .btn-ghost { background: transparent; color: var(--muted); padding: 6px 10px; }
+    .btn-ghost:hover { color: var(--text); background: var(--border); }
+    .btn-sm { padding: 6px 12px; font-size: .8rem; }
+    .btn-lg { padding: 12px 24px; font-size: 1rem; }
+    .btn-danger { background: #fef2f2; color: var(--incorrect); border: 1.5px solid var(--incorrect-border); }
+    .btn-danger:hover:not(:disabled) { background: #fee2e2; }
+
+    /* ── Card ── */
+    .card {
+      background: var(--surface); border-radius: var(--radius);
+      border: 1.5px solid var(--border); box-shadow: var(--shadow);
+    }
+    .card-pad { padding: 20px 24px; }
+
+    /* ── Badge ── */
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 10px; border-radius: 99px; font-size: .75rem; font-weight: 600;
+    }
+
+    /* ── Progress bar ── */
+    .progress-track {
+      background: var(--border); border-radius: 99px; height: 8px; overflow: hidden;
+    }
+    .progress-fill { height: 100%; border-radius: 99px; transition: width .4s ease; }
+
+    /* ══════════════════════════════
+       HOME SCREEN
+    ══════════════════════════════ */
+    .home-header {
+      display: flex; flex-direction: column; gap: 4px;
+      padding: 28px 0 20px;
+    }
+    .home-header .subtitle { color: var(--muted); font-size: .95rem; }
+
+    .overall-bar { margin: 4px 0 28px; }
+    .overall-bar-row { display: flex; justify-content: space-between; margin-bottom: 6px; }
+
+    .module-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    }
+    @media (max-width: 600px) { .module-grid { grid-template-columns: 1fr; } }
+
+    .module-card {
+      background: var(--surface); border-radius: var(--radius);
+      border: 1.5px solid var(--border); box-shadow: var(--shadow);
+      padding: 18px 20px; display: flex; flex-direction: column; gap: 12px;
+      transition: all var(--transition);
+    }
+    .module-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+    .module-card-header { display: flex; align-items: center; gap: 10px; }
+    .module-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .module-info { flex: 1; min-width: 0; }
+    .module-name { font-weight: 700; font-size: .95rem; line-height: 1.3; }
+    .module-count { color: var(--muted); font-size: .8rem; }
+    .module-progress-row { display: flex; align-items: center; gap: 8px; }
+    .module-progress-row .progress-track { flex: 1; }
+    .module-progress-pct { font-size: .75rem; color: var(--muted); min-width: 32px; text-align: right; }
+    .module-actions { display: flex; gap: 8px; }
+    .module-actions .btn { flex: 1; justify-content: center; }
+
+    .home-bottom { margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .home-bottom .btn { flex: 1; min-width: 160px; justify-content: center; }
+
+    .reset-row { margin-top: 16px; text-align: center; }
+
+    /* ══════════════════════════════
+       STUDY SCREEN
+    ══════════════════════════════ */
+    .screen-header {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
+    }
+    .screen-title { flex: 1; }
+
+    .study-controls {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .study-controls select {
+      padding: 7px 12px; border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border); background: var(--surface);
+      font-size: .875rem; color: var(--text); cursor: pointer;
+    }
+    .study-counter { color: var(--muted); font-size: .875rem; margin-left: auto; }
+
+    .question-card { padding: 28px; }
+    .question-module-badge { margin-bottom: 12px; }
+    .question-topic { color: var(--muted); font-size: .8rem; margin-bottom: 10px; }
+    .question-text { font-size: 1.05rem; font-weight: 500; margin-bottom: 22px; line-height: 1.65; }
+
+    .options-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+    .option-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 12px 16px; border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border); background: #fafbfc;
+      font-size: .9rem; transition: all var(--transition);
+    }
+    .option-letter {
+      width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: .8rem;
+      border: 2px solid var(--border); background: var(--surface);
+    }
+    .option-item.correct {
+      background: var(--correct-bg); border-color: var(--correct-border);
+    }
+    .option-item.correct .option-letter {
+      background: var(--correct); border-color: var(--correct); color: white;
+    }
+
+    .explanation-box {
+      background: #f8faff; border: 1.5px solid #c7d7fb;
+      border-radius: var(--radius-sm); padding: 16px;
+      font-size: .9rem; line-height: 1.65; color: #1e3a7a;
+    }
+    .explanation-box strong { display: block; margin-bottom: 4px; color: var(--primary); }
+
+    .study-nav {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 20px;
+    }
+
+    /* ══════════════════════════════
+       QUIZ SCREEN
+    ══════════════════════════════ */
+    .quiz-topbar {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
+    }
+    .quiz-progress-wrap { flex: 1; }
+    .quiz-progress-label {
+      display: flex; justify-content: space-between; font-size: .8rem;
+      color: var(--muted); margin-bottom: 4px;
+    }
+    .quiz-counter-badge {
+      font-size: .8rem; color: var(--muted); white-space: nowrap;
+    }
+
+    .quiz-question-card { padding: 28px; }
+    .quiz-question-text { font-size: 1.1rem; font-weight: 500; margin: 16px 0 24px; line-height: 1.65; }
+
+    .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+    .quiz-option {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 14px 18px; border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border); background: var(--surface);
+      font-size: .9rem; cursor: pointer; transition: all var(--transition);
+      text-align: left; width: 100%; line-height: 1.5;
+    }
+    .quiz-option:hover:not(:disabled) { border-color: #93c5fd; background: #eff6ff; }
+    .quiz-option:disabled { cursor: default; }
+    .quiz-option .opt-letter {
+      width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: .8rem;
+      border: 2px solid var(--border); background: var(--bg);
+      transition: all var(--transition);
+    }
+    .quiz-option.selected { border-color: var(--primary); background: var(--primary-light); }
+    .quiz-option.selected .opt-letter { background: var(--primary); border-color: var(--primary); color: white; }
+    .quiz-option.correct-ans { border-color: var(--correct); background: var(--correct-bg); }
+    .quiz-option.correct-ans .opt-letter { background: var(--correct); border-color: var(--correct); color: white; }
+    .quiz-option.wrong-ans { border-color: var(--incorrect); background: var(--incorrect-bg); }
+    .quiz-option.wrong-ans .opt-letter { background: var(--incorrect); border-color: var(--incorrect); color: white; }
+
+    .feedback-box {
+      margin-top: 18px; padding: 16px; border-radius: var(--radius-sm);
+      font-size: .9rem; line-height: 1.65;
+      display: flex; gap: 12px; align-items: flex-start;
+    }
+    .feedback-box.correct-fb { background: var(--correct-bg); border: 1.5px solid var(--correct-border); color: #14532d; }
+    .feedback-box.wrong-fb { background: var(--incorrect-bg); border: 1.5px solid var(--incorrect-border); color: #7f1d1d; }
+    .feedback-icon { font-size: 1.3rem; flex-shrink: 0; line-height: 1; }
+    .feedback-text strong { display: block; font-size: .95rem; margin-bottom: 4px; }
+
+    .quiz-bottombar {
+      display: flex; justify-content: flex-end; margin-top: 20px;
+    }
+
+    /* ══════════════════════════════
+       RESULTS SCREEN
+    ══════════════════════════════ */
+    .results-hero {
+      text-align: center; padding: 32px 24px 24px;
+    }
+    .results-emoji { font-size: 3.5rem; line-height: 1; margin-bottom: 12px; }
+    .results-score { font-size: 3rem; font-weight: 800; letter-spacing: -.03em; }
+    .results-pct { font-size: 1.1rem; color: var(--muted); margin-top: 4px; }
+    .grade-pill {
+      display: inline-block; margin-top: 14px;
+      padding: 8px 22px; border-radius: 99px;
+      font-size: 1.1rem; font-weight: 700;
+    }
+
+    .module-breakdown { display: flex; flex-direction: column; gap: 12px; margin: 20px 0; }
+    .breakdown-row { display: flex; align-items: center; gap: 12px; font-size: .9rem; }
+    .breakdown-name { width: 220px; flex-shrink: 0; display: flex; align-items: center; gap: 6px; }
+    .breakdown-bar { flex: 1; }
+    .breakdown-score { width: 44px; text-align: right; font-weight: 600; font-size: .85rem; }
+
+    .results-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 24px; }
+
+    .review-section { margin-top: 28px; }
+    .review-section h3 { margin-bottom: 14px; }
+    .review-question { padding: 18px 22px; margin-bottom: 12px; }
+    .review-q-text { font-size: .92rem; font-weight: 500; margin: 8px 0 12px; }
+    .review-options { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .review-opt {
+      display: flex; gap: 10px; padding: 8px 12px; border-radius: 6px;
+      font-size: .85rem; border: 1.5px solid var(--border);
+    }
+    .review-opt.correct { background: var(--correct-bg); border-color: var(--correct-border); }
+    .review-opt.your-wrong { background: var(--incorrect-bg); border-color: var(--incorrect-border); }
+    .review-expl {
+      font-size: .85rem; color: #1e3a7a; background: #f8faff;
+      border: 1.5px solid #c7d7fb; border-radius: 6px; padding: 12px;
+      line-height: 1.6;
+    }
+
+    /* ══════════════════════════════
+       MODAL (quiz mode selector)
+    ══════════════════════════════ */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,.45);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 100; padding: 16px;
+      animation: fadeIn .15s ease;
+    }
+    .modal {
+      background: var(--surface); border-radius: var(--radius);
+      box-shadow: var(--shadow-lg); padding: 28px; width: 100%; max-width: 440px;
+    }
+    .modal h2 { margin-bottom: 6px; }
+    .modal .muted { margin-bottom: 20px; }
+    .mode-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+    .mode-option {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 14px 16px; border-radius: var(--radius-sm);
+      border: 2px solid var(--border); cursor: pointer;
+      transition: all var(--transition); background: var(--surface);
+      text-align: left;
+    }
+    .mode-option:hover { border-color: #93c5fd; background: #eff6ff; }
+    .mode-option.selected { border-color: var(--primary); background: var(--primary-light); }
+    .mode-option-icon { font-size: 1.5rem; line-height: 1; flex-shrink: 0; }
+    .mode-option-text strong { display: block; font-size: .9rem; }
+    .mode-option-text span { font-size: .8rem; color: var(--muted); }
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="modal-container"></div>
+
+  <script src="data_part1.js"></script>
+  <script src="data_part2.js"></script>
+  <script src="data_part3.js"></script>
+  <script>
+  // ═══════════════════════════════════════
+  //  DATA & METADATA
+  // ═══════════════════════════════════════
+  const ALL_QUESTIONS = [
+    ...riskAnalysisQuestions,
+    ...lcaQuestions,
+    ...systemsThinkingQuestions,
+    ...scbaQuestions,
+    ...designForValuesQuestions,
+    ...techStrategiesQuestions,
+  ];
+
+  const MODULES = [
+    'Risk Analysis',
+    'Life Cycle Analysis',
+    'Systems Thinking',
+    'Social Cost-Benefit Analysis',
+    'Design for Values',
+    'Tech Strategies',
+  ];
+
+  const MODULE_META = {
+    'Risk Analysis':                    { icon: '⚠️',  color: '#dc2626', bg: '#fef2f2', abbr: 'RA'   },
+    'Life Cycle Analysis':              { icon: '♻️',  color: '#16a34a', bg: '#f0fdf4', abbr: 'LCA'  },
+    'Systems Thinking':                 { icon: '🔄', color: '#2563eb', bg: '#eff6ff', abbr: 'ST'   },
+    'Social Cost-Benefit Analysis':     { icon: '💰', color: '#b45309', bg: '#fffbeb', abbr: 'SCBA' },
+    'Design for Values':                { icon: '🎯', color: '#7c3aed', bg: '#faf5ff', abbr: 'DfV'  },
+    'Tech Strategies':                  { icon: '💡', color: '#0891b2', bg: '#ecfeff', abbr: 'TS'   },
+  };
+
+  // ═══════════════════════════════════════
+  //  APP STATE
+  // ═══════════════════════════════════════
+  const App = {
+    screen: 'home',     // 'home' | 'study' | 'quiz' | 'results'
+    study: { module: null, topic: 'all', index: 0, questions: [] },
+    quiz:  { module: null, questions: [], index: 0, answers: {}, startTime: null, mode: null },
+    results: null,
+    reviewWrong: false,
+    progress: {},       // { [id]: { correct: bool, seen: bool } }
+  };
+
+  // ═══════════════════════════════════════
+  //  PERSISTENCE
+  // ═══════════════════════════════════════
+  function loadProgress() {
+    try { App.progress = JSON.parse(localStorage.getItem('itec_progress') || '{}'); }
+    catch { App.progress = {}; }
+  }
+  function saveProgress() {
+    localStorage.setItem('itec_progress', JSON.stringify(App.progress));
+  }
+
+  // ═══════════════════════════════════════
+  //  HELPERS
+  // ═══════════════════════════════════════
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function moduleQuestions(mod) {
+    return ALL_QUESTIONS.filter(q => q.module === mod);
+  }
+
+  function moduleTopics(mod) {
+    const qs = moduleQuestions(mod);
+    return ['All Topics', ...new Set(qs.map(q => q.topic))];
+  }
+
+  function moduleStats(mod) {
+    const qs = moduleQuestions(mod);
+    const seen   = qs.filter(q => App.progress[q.id]?.seen).length;
+    const correct = qs.filter(q => App.progress[q.id]?.correct).length;
+    return { total: qs.length, seen, correct };
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function gradeLabel(correct, total) {
+    if (total === 48) {
+      const g = correct > 15 ? Math.max(1, 10 - (48 - correct) * 0.27) : 1;
+      return g.toFixed(1);
+    }
+    return ((correct / total) * 10).toFixed(1);
+  }
+
+  function gradeColor(grade) {
+    const g = parseFloat(grade);
+    if (g >= 7.5) return '#16a34a';
+    if (g >= 5.5) return '#d97706';
+    return '#dc2626';
+  }
+
+  function pctColor(pct) {
+    if (pct >= 75) return '#16a34a';
+    if (pct >= 55) return '#d97706';
+    return '#dc2626';
+  }
+
+  // ═══════════════════════════════════════
+  //  NAVIGATION
+  // ═══════════════════════════════════════
+  function goHome() {
+    App.screen = 'home';
+    App.reviewWrong = false;
+    render();
+  }
+
+  function startStudy(mod) {
+    const qs = mod === 'all' ? ALL_QUESTIONS : moduleQuestions(mod);
+    App.study = { module: mod, topic: 'all', index: 0, questions: qs };
+    App.screen = 'study';
+    render();
+  }
+
+  function openQuizModal(mod) {
+    renderModal(mod);
+  }
+
+  function startQuiz(mod, mode) {
+    closeModal();
+    let qs;
+    if (mode === 'exam') {
+      // 8 questions per module, shuffled
+      qs = MODULES.flatMap(m => shuffle(moduleQuestions(m)).slice(0, 8));
+      qs = shuffle(qs);
+    } else if (mode === 'module-all') {
+      qs = shuffle(moduleQuestions(mod));
+    } else if (mode === 'module-20') {
+      qs = shuffle(moduleQuestions(mod)).slice(0, 20);
+    } else if (mode === 'topic') {
+      qs = shuffle(moduleQuestions(mod)).slice(0, 15);
+    } else {
+      qs = shuffle(ALL_QUESTIONS).slice(0, 30);
+    }
+    App.quiz = { module: mod, questions: qs, index: 0, answers: {}, startTime: Date.now(), mode };
+    App.screen = 'quiz';
+    render();
+  }
+
+  function submitAnswer(qid, letter) {
+    if (App.quiz.answers[qid] !== undefined) return;
+    App.quiz.answers[qid] = letter;
+    const q = ALL_QUESTIONS.find(x => x.id === qid);
+    const correct = letter === q.answer;
+    App.progress[qid] = { seen: true, correct };
+    saveProgress();
+    render();
+  }
+
+  function nextQuestion() {
+    if (App.quiz.index < App.quiz.questions.length - 1) {
+      App.quiz.index++;
+      render();
+    } else {
+      showResults();
+    }
+  }
+
+  function showResults() {
+    const qs = App.quiz.questions;
+    const correct = qs.filter(q => App.quiz.answers[q.id] === q.answer).length;
+    const total = qs.length;
+    const byModule = {};
+    MODULES.forEach(m => { byModule[m] = { correct: 0, total: 0 }; });
+    qs.forEach(q => {
+      if (!byModule[q.module]) byModule[q.module] = { correct: 0, total: 0 };
+      byModule[q.module].total++;
+      if (App.quiz.answers[q.id] === q.answer) byModule[q.module].correct++;
+    });
+    const elapsed = Math.round((Date.now() - App.quiz.startTime) / 1000);
+    App.results = { qs, correct, total, byModule, elapsed };
+    App.screen = 'results';
+    App.reviewWrong = false;
+    render();
+  }
+
+  function studyPrev() {
+    if (App.study.index > 0) { App.study.index--; render(); }
+  }
+  function studyNext() {
+    if (App.study.index < App.study.questions.length - 1) { App.study.index++; render(); }
+  }
+  function studySetTopic(topic) {
+    const mod = App.study.module;
+    const base = mod === 'all' ? ALL_QUESTIONS : moduleQuestions(mod);
+    App.study.questions = topic === 'All Topics' ? base : base.filter(q => q.topic === topic);
+    App.study.topic = topic;
+    App.study.index = 0;
+    render();
+  }
+
+  // ═══════════════════════════════════════
+  //  RENDER — HOME
+  // ═══════════════════════════════════════
+  function renderHome() {
+    const totalSeen    = Object.values(App.progress).filter(p => p.seen).length;
+    const totalCorrect = Object.values(App.progress).filter(p => p.correct).length;
+    const totalQ = ALL_QUESTIONS.length;
+    const overallPct = totalQ ? Math.round((totalCorrect / totalQ) * 100) : 0;
+
+    const cards = MODULES.map(mod => {
+      const meta  = MODULE_META[mod];
+      const stats = moduleStats(mod);
+      const pct   = stats.total ? Math.round((stats.correct / stats.total) * 100) : 0;
+      return `
+      <div class="module-card">
+        <div class="module-card-header">
+          <div class="module-icon" style="background:${meta.bg}; color:${meta.color};">
+            ${meta.icon}
+          </div>
+          <div class="module-info">
+            <div class="module-name">${mod}</div>
+            <div class="module-count">${stats.total} questions · ${stats.correct} correct</div>
+          </div>
+        </div>
+        <div class="module-progress-row">
+          <div class="progress-track module-progress-track" style="height:6px; flex:1;">
+            <div class="progress-fill" style="width:${pct}%; background:${meta.color};"></div>
+          </div>
+          <div class="module-progress-pct" style="color:${meta.color}; font-weight:600;">${pct}%</div>
+        </div>
+        <div class="module-actions">
+          <button class="btn btn-secondary btn-sm" onclick="startStudy('${mod}')">📖 Study</button>
+          <button class="btn btn-primary btn-sm" style="background:${meta.color};" onclick="openQuizModal('${mod}')">🎯 Test</button>
+        </div>
+      </div>`;
+    }).join('');
+
+    return `
+    <div class="screen container">
+      <div class="home-header">
+        <h1>ITEC-EfS Exam Prep</h1>
+        <div class="subtitle">TU/e · Engineering for Society · ${totalQ} questions across 6 modules</div>
+      </div>
+
+      <div class="overall-bar">
+        <div class="overall-bar-row">
+          <span class="muted">Overall session progress</span>
+          <span style="font-size:.875rem; font-weight:600; color:${pctColor(overallPct)};">${totalCorrect}/${totalQ} correct (${overallPct}%)</span>
+        </div>
+        <div class="progress-track" style="height:10px;">
+          <div class="progress-fill" style="width:${overallPct}%; background:linear-gradient(90deg,#2563eb,#7c3aed);"></div>
+        </div>
+      </div>
+
+      <div class="module-grid">${cards}</div>
+
+      <div class="home-bottom">
+        <button class="btn btn-primary btn-lg" onclick="startQuiz('all','exam')">
+          🎓 Exam Simulation &nbsp;<span style="opacity:.7;font-weight:400;">48 Qs · 8 per module</span>
+        </button>
+        <button class="btn btn-secondary btn-lg" onclick="startStudy('all')">
+          📚 Browse All Questions
+        </button>
+      </div>
+      <div class="reset-row">
+        <button class="btn btn-ghost" style="font-size:.8rem;" onclick="resetProgress()">↺ Reset progress</button>
+      </div>
+    </div>`;
+  }
+
+  // ═══════════════════════════════════════
+  //  RENDER — STUDY
+  // ═══════════════════════════════════════
+  function renderStudy() {
+    const { module: mod, topic, index, questions } = App.study;
+    const q = questions[index];
+    if (!q) return `<div class="container"><p>No questions found.</p><button class="btn btn-ghost" onclick="goHome()">← Back</button></div>`;
+    const meta   = MODULE_META[q.module];
+    const topics = mod === 'all'
+      ? ['All Topics', ...new Set(ALL_QUESTIONS.map(x => x.topic))]
+      : moduleTopics(mod);
+
+    const topicOptions = topics.map(t =>
+      `<option value="${escapeHtml(t)}" ${topic === t ? 'selected' : ''}>${escapeHtml(t)}</option>`
+    ).join('');
+
+    const optLetters = ['a', 'b', 'c', 'd'];
+    const optionsHtml = optLetters.map(l => {
+      const isCorrect = l === q.answer;
+      return `
+      <div class="option-item ${isCorrect ? 'correct' : ''}">
+        <div class="option-letter" style="${isCorrect ? `background:${meta.color}; border-color:${meta.color}; color:white;` : ''}">${l.toUpperCase()}</div>
+        <div>${escapeHtml(q.options[l])}</div>
+      </div>`;
+    }).join('');
+
+    return `
+    <div class="screen container">
+      <div class="screen-header">
+        <button class="btn btn-ghost" onclick="goHome()">← Back</button>
+        <div class="screen-title">
+          <h2>${mod === 'all' ? 'All Questions' : mod} — Study</h2>
+        </div>
+      </div>
+
+      <div class="study-controls">
+        <select onchange="studySetTopic(this.value)">${topicOptions}</select>
+        <span class="study-counter">Question ${index + 1} of ${questions.length}</span>
+      </div>
+
+      <div class="card question-card">
+        <div class="question-module-badge">
+          <span class="badge" style="background:${meta.bg}; color:${meta.color};">${meta.icon} ${q.module}</span>
+        </div>
+        <div class="question-topic">📂 ${escapeHtml(q.topic)}</div>
+        <div class="question-text">${escapeHtml(q.question)}</div>
+        <div class="options-list">${optionsHtml}</div>
+        <div class="explanation-box">
+          <strong>✓ Answer: ${q.answer.toUpperCase()} — Explanation</strong>
+          ${escapeHtml(q.explanation)}
+        </div>
+      </div>
+
+      <div class="study-nav">
+        <button class="btn btn-secondary" onclick="studyPrev()" ${index === 0 ? 'disabled' : ''}>← Previous</button>
+        <span class="muted" style="font-size:.85rem;">${index + 1} / ${questions.length}</span>
+        <button class="btn btn-primary" onclick="studyNext()" ${index === questions.length - 1 ? 'disabled' : ''}>Next →</button>
+      </div>
+    </div>`;
+  }
+
+  // ═══════════════════════════════════════
+  //  RENDER — QUIZ
+  // ═══════════════════════════════════════
+  function renderQuiz() {
+    const { questions, index, answers } = App.quiz;
+    const q = questions[index];
+    const meta = MODULE_META[q.module];
+    const userAnswer = answers[q.id];
+    const revealed = userAnswer !== undefined;
+    const pct = Math.round(((index + (revealed ? 1 : 0)) / questions.length) * 100);
+
+    const optLetters = ['a', 'b', 'c', 'd'];
+    const optionsHtml = optLetters.map(l => {
+      let cls = 'quiz-option';
+      let disabled = '';
+      if (revealed) {
+        disabled = 'disabled';
+        if (l === q.answer) cls += ' correct-ans';
+        else if (l === userAnswer && l !== q.answer) cls += ' wrong-ans';
+      } else {
+        if (l === userAnswer) cls += ' selected';
+      }
+      return `
+      <button class="${cls}" ${disabled} onclick="submitAnswer('${q.id}','${l}')">
+        <span class="opt-letter">${l.toUpperCase()}</span>
+        <span>${escapeHtml(q.options[l])}</span>
+      </button>`;
+    }).join('');
+
+    let feedbackHtml = '';
+    if (revealed) {
+      const isCorrect = userAnswer === q.answer;
+      feedbackHtml = `
+      <div class="feedback-box ${isCorrect ? 'correct-fb' : 'wrong-fb'}">
+        <div class="feedback-icon">${isCorrect ? '✓' : '✗'}</div>
+        <div class="feedback-text">
+          <strong>${isCorrect ? 'Correct!' : `Incorrect — correct answer: ${q.answer.toUpperCase()}`}</strong>
+          ${escapeHtml(q.explanation)}
+        </div>
+      </div>`;
+    }
+
+    const isLast = index === questions.length - 1;
+    const correctSoFar = questions.slice(0, index + 1).filter(x => answers[x.id] === x.answer).length;
+    const answeredSoFar = Object.keys(answers).length;
+
+    return `
+    <div class="screen container">
+      <div class="quiz-topbar">
+        <button class="btn btn-ghost btn-sm" onclick="goHome()">← Exit</button>
+        <div class="quiz-progress-wrap">
+          <div class="quiz-progress-label">
+            <span style="font-weight:600;">${correctSoFar}/${answeredSoFar} correct so far</span>
+            <span>${index + 1} / ${questions.length}</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${pct}%; background:${meta.color};"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card quiz-question-card">
+        <span class="badge" style="background:${meta.bg}; color:${meta.color};">${meta.icon} ${q.module}</span>
+        <div class="question-topic" style="margin-top:8px;">📂 ${escapeHtml(q.topic)}</div>
+        <div class="quiz-question-text">${escapeHtml(q.question)}</div>
+        <div class="quiz-options">${optionsHtml}</div>
+        ${feedbackHtml}
+      </div>
+
+      ${revealed ? `
+      <div class="quiz-bottombar">
+        <button class="btn btn-primary btn-lg" onclick="${isLast ? 'showResults()' : 'nextQuestion()'}">
+          ${isLast ? '🏁 See Results' : 'Next →'}
+        </button>
+      </div>` : ''}
+    </div>`;
+  }
+
+  // ═══════════════════════════════════════
+  //  RENDER — RESULTS
+  // ═══════════════════════════════════════
+  function renderResults() {
+    const { qs, correct, total, byModule, elapsed } = App.results;
+    const pct = Math.round((correct / total) * 100);
+    const grade = gradeLabel(correct, total);
+    const gColor = gradeColor(grade);
+    const emoji = pct >= 75 ? '🎉' : pct >= 55 ? '👍' : '📚';
+    const mins = Math.floor(elapsed / 60);
+    const secs = elapsed % 60;
+    const timeStr = mins > 0 ? `${mins}m ${secs}s` : `${secs}s`;
+
+    const modBars = Object.entries(byModule)
+      .filter(([, s]) => s.total > 0)
+      .map(([m, s]) => {
+        const meta = MODULE_META[m] || { icon: '●', color: '#64748b', bg: '#f1f5f9' };
+        const p = s.total ? Math.round((s.correct / s.total) * 100) : 0;
+        return `
+        <div class="breakdown-row">
+          <div class="breakdown-name">
+            <span>${meta.icon}</span>
+            <span style="font-weight:500;">${meta.abbr || m}</span>
+          </div>
+          <div class="breakdown-bar">
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${p}%; background:${meta.color};"></div>
+            </div>
+          </div>
+          <div class="breakdown-score" style="color:${pctColor(p)};">${s.correct}/${s.total}</div>
+        </div>`;
+      }).join('');
+
+    // Missed questions
+    const wrongQs = qs.filter(q => App.quiz.answers[q.id] !== q.answer);
+    let reviewHtml = '';
+    if (App.reviewWrong && wrongQs.length > 0) {
+      reviewHtml = wrongQs.map(q => {
+        const meta = MODULE_META[q.module];
+        const yourAns = App.quiz.answers[q.id];
+        const opts = ['a','b','c','d'].map(l => {
+          let cls = 'review-opt';
+          if (l === q.answer) cls += ' correct';
+          else if (l === yourAns) cls += ' your-wrong';
+          return `<div class="${cls}"><strong>${l.toUpperCase()})</strong> ${escapeHtml(q.options[l])}</div>`;
+        }).join('');
+        return `
+        <div class="card review-question">
+          <span class="badge" style="background:${meta.bg};color:${meta.color};">${meta.icon} ${q.module}</span>
+          <div class="review-q-text">${escapeHtml(q.question)}</div>
+          <div class="review-options">${opts}</div>
+          <div class="review-expl"><strong>Explanation:</strong> ${escapeHtml(q.explanation)}</div>
+        </div>`;
+      }).join('');
+    }
+
+    return `
+    <div class="screen container">
+      <div class="card" style="margin-bottom:16px;">
+        <div class="results-hero">
+          <div class="results-emoji">${emoji}</div>
+          <div class="results-score" style="color:${gColor};">${correct} / ${total}</div>
+          <div class="results-pct">${pct}% correct · ${timeStr}</div>
+          ${total === 48 ? `
+          <div class="grade-pill" style="background:${gColor}18; color:${gColor}; border: 2px solid ${gColor}40;">
+            Grade: ${grade} / 10
+          </div>` : `
+          <div class="grade-pill" style="background:${gColor}18; color:${gColor}; border: 2px solid ${gColor}40;">
+            Score: ${grade} / 10
+          </div>`}
+        </div>
+
+        <div style="padding:0 24px 24px;">
+          <h3 style="margin-bottom:14px;">Module breakdown</h3>
+          <div class="module-breakdown">${modBars}</div>
+        </div>
+      </div>
+
+      <div class="results-actions">
+        ${wrongQs.length > 0 ? `
+        <button class="btn btn-secondary" onclick="toggleReview()">
+          ${App.reviewWrong ? '▲ Hide' : '▼ Review'} ${wrongQs.length} missed
+        </button>` : ''}
+        <button class="btn btn-secondary" onclick="restartQuiz()">🔁 Try Again</button>
+        <button class="btn btn-primary" onclick="goHome()">🏠 Home</button>
+      </div>
+
+      ${App.reviewWrong ? `<div class="review-section"><h3>Missed questions</h3>${reviewHtml}</div>` : ''}
+    </div>`;
+  }
+
+  // ═══════════════════════════════════════
+  //  RENDER — MODAL
+  // ═══════════════════════════════════════
+  function renderModal(mod) {
+    const meta = mod !== 'all' ? MODULE_META[mod] : null;
+    const isAll = mod === 'all';
+    const totalForMod = isAll ? ALL_QUESTIONS.length : moduleQuestions(mod).length;
+    const modes = isAll ? [
+      { id: 'exam', icon: '🎓', label: 'Exam Simulation', desc: `48 questions · 8 per module · graded` },
+      { id: 'random30', icon: '🎲', label: 'Random 30', desc: `30 questions from all modules` },
+    ] : [
+      { id: 'exam', icon: '🎓', label: 'Exam Simulation', desc: `48 questions · 8 per module · graded` },
+      { id: 'module-all', icon: '📋', label: `Full Module Test`, desc: `${totalForMod} questions from ${mod}` },
+      { id: 'module-20', icon: '⚡', label: 'Quick Test', desc: `20 random questions from ${mod}` },
+    ];
+    const modesHtml = modes.map((m, i) => `
+      <button class="mode-option ${i === 0 ? 'selected' : ''}" data-mode="${m.id}" onclick="selectMode(this, '${m.id}')">
+        <div class="mode-option-icon">${m.icon}</div>
+        <div class="mode-option-text"><strong>${m.label}</strong><span>${m.desc}</span></div>
+      </button>`).join('');
+
+    document.getElementById('modal-container').innerHTML = `
+    <div class="modal-overlay" onclick="closeModalIfOutside(event)">
+      <div class="modal">
+        <h2>${isAll ? '🎯 Start Quiz' : `${meta.icon} ${mod}`}</h2>
+        <p class="muted">Choose a quiz mode</p>
+        <div class="mode-options">${modesHtml}</div>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+          <button class="btn btn-primary" id="start-quiz-btn" onclick="beginSelectedMode('${mod}')">Start →</button>
+        </div>
+      </div>
+    </div>`;
+    window._selectedMode = modes[0].id;
+  }
+
+  function selectMode(el, modeId) {
+    document.querySelectorAll('.mode-option').forEach(e => e.classList.remove('selected'));
+    el.classList.add('selected');
+    window._selectedMode = modeId;
+  }
+  function beginSelectedMode(mod) {
+    startQuiz(mod, window._selectedMode);
+  }
+  function closeModal() {
+    document.getElementById('modal-container').innerHTML = '';
+  }
+  function closeModalIfOutside(e) {
+    if (e.target.classList.contains('modal-overlay')) closeModal();
+  }
+
+  // ═══════════════════════════════════════
+  //  MISC ACTIONS
+  // ═══════════════════════════════════════
+  function toggleReview() {
+    App.reviewWrong = !App.reviewWrong;
+    render();
+  }
+
+  function restartQuiz() {
+    const { module: mod, mode } = App.quiz;
+    startQuiz(mod, mode);
+  }
+
+  function resetProgress() {
+    if (!confirm('Reset all session progress?')) return;
+    App.progress = {};
+    saveProgress();
+    render();
+  }
+
+  // ═══════════════════════════════════════
+  //  MAIN RENDER
+  // ═══════════════════════════════════════
+  function render() {
+    const app = document.getElementById('app');
+    switch (App.screen) {
+      case 'home':    app.innerHTML = renderHome();    break;
+      case 'study':   app.innerHTML = renderStudy();   break;
+      case 'quiz':    app.innerHTML = renderQuiz();    break;
+      case 'results': app.innerHTML = renderResults(); break;
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ═══════════════════════════════════════
+  //  INIT
+  // ═══════════════════════════════════════
+  loadProgress();
+  render();
+  </script>
+</body>
+</html>
